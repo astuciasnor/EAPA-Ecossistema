@@ -123,7 +123,9 @@ exportado tem **um só QMD**, por decisão do professor:
 - **DBC e DQL em ClaRa** (14/12/2026, ClaRa 0.17.0, Trilha 0.3.17): os
   delineamentos com controle local saem pela própria `comparar_medias()`,
   com `blocos = ` (DBC) ou `linhas = ` e `colunas = ` (DQL): ANOVA clássica
-  com o controle no modelo, Tukey nos tratamentos, CV, Levene nos resíduos
+  com o controle no modelo, Tukey nas médias do modelo (`emmeans`; desde a
+  ClaRa 0.21.3, justo também com parcela perdida, e `resultado$amostra$equilibrado`
+  diz se faltou), CV, Levene nos resíduos
   e teste de não aditividade de Tukey (`resultado$nomes$analise` vale
   `"anova_blocos"`). Na Trilha, o molde `templates/experimento_clara/` e
   `exportacao_experimento_clara_chamada()` escrevem a chamada (tipo
@@ -164,8 +166,11 @@ exportado tem **um só QMD**, por decisão do professor:
   tela só monta a chamada com a função do exportador. A **figura principal**
   segue a mesma regra da chamada: sai de uma função só nas três formas
   (`exportacao_grafico_medias_chamada()`, `exportacao_fatorial_clara_figura()`,
-  `exportacao_ancova_clara_figura()`, além das da regressão e das medianas),
-  e os moldes recebem `{{FIGURA_PRINCIPAL}}`; o
+  `exportacao_ancova_clara_figura()`, `exportacao_regressao_clara_figura()`,
+  `exportacao_medianas_clara_figura()`, `exportacao_wilcoxon_clara_figura()`,
+  todas pelo construtor `exportacao_clara_figura()`), e os moldes recebem
+  `{{FIGURA_PRINCIPAL}}`; todas as rotas ClaRa levam o mesmo
+  `templates/clara_quarto.yml` (Trilha 0.3.25); o
   `test_clara_projeto_render.R` confere isso. No exportador, as rotas usam
   as peças comuns (`exportacao_clara_rotulo()`, `exportacao_clara_execucao_unica()`,
   `exportacao_clara_secoes()`, `exportacao_clara_readme_comum()`) e o

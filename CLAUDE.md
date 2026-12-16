@@ -102,8 +102,8 @@ exportado tem **um só QMD**, por decisão do professor:
   do teste t e o molde `TRILHA/inst/app/templates/teste_t_clara/` usam
   `exportacao_teste_t_clara_chamada()`, com a hipótese alternativa escrita
   (`alternativa = "bilateral"`, `"maior"` ou `"menor"`; a unilateral só
-  existe com dois grupos). Uma amostra e pareado não existem na ClaRa e
-  seguem no caminho antigo;
+  existe com dois grupos). Uma amostra e pareado saem pela rota própria,
+  descrita adiante;
 - **regressão linear simples em ClaRa** (10/10/2026, ClaRa 0.12.0, Trilha
   0.2.3): com "Linear (reta)" e uma reta só, a tela da regressão e o molde
   `TRILHA/inst/app/templates/regressao_clara/` usam
@@ -120,6 +120,89 @@ exportado tem **um só QMD**, por decisão do professor:
   `comparar_medianas(..., alternativa = "bilateral" | "maior" | "menor")`;
   a figura principal é `grafico_medianas()`. O Kruskal-Wallis (11/10/2026,
   ClaRa 0.14.0) sai pelo mesmo molde, com `ajuste_p = "holm" | "bonferroni" | "bh"` no Dunn, que sempre roda.
+- **DBC e DQL em ClaRa** (14/12/2026, ClaRa 0.17.0, Trilha 0.3.17): os
+  delineamentos com controle local saem pela própria `comparar_medias()`,
+  com `blocos = ` (DBC) ou `linhas = ` e `colunas = ` (DQL): ANOVA clássica
+  com o controle no modelo, Tukey nos tratamentos, CV, Levene nos resíduos
+  e teste de não aditividade de Tukey (`resultado$nomes$analise` vale
+  `"anova_blocos"`). Na Trilha, o molde `templates/experimento_clara/` e
+  `exportacao_experimento_clara_chamada()` escrevem a chamada (tipo
+  `anova_dois_fatores` com `parametros$delineamento` `"dbc"` ou `"dql"`). A
+  tela ainda roda o motor `trilha_anova_experimento()` (Tipo II/emmeans);
+  com dados completos os números batem. Com várias observações por célula
+  do quadrado (ex.: `esgana_gata_ruido`, 36 peixes por sequência ×
+  período), o motor não fala mais em "quadrado incompleto": avisa que são
+  subamostras e manda resumir as células numa base derivada (Agrupar e
+  sumarizar por linha, coluna e tratamento); desde a Trilha 0.3.22 a
+  receita do Projeto R encadeia `group_by()` e `summarise()` num só pipe.
+- **Fatorial em ClaRa** (14/12/2026, ClaRa 0.18.0, Trilha 0.3.18): o
+  fatorial e o fatorial em blocos (`delineamento` `"fatorial"` ou
+  `"fatorial_dbc"`) saem por `comparar_fatores(resposta, fator_a, fator_b,
+  blocos = NULL)`: ANOVA Tipo II (`car::Anova`), médias e Tukey pelo
+  `emmeans`; a interação decide entre o desdobramento (letras minúscula e
+  maiúscula em `resultado$resumo$letra`) e os efeitos principais
+  (`resultado$principais`). A figura principal é `grafico_interacao()`, e
+  a tabela de médias é de dupla entrada com interação. Na Trilha, o molde
+  `templates/fatorial_clara/` e `exportacao_fatorial_clara_chamada()`; o
+  rótulo do segundo fator vem do campo "Nome do fator B (legenda)"
+  (`parametros$rotulo_b`, desde a Trilha 0.3.23). Com isso, todas as ANOVAs
+  da tela "ANOVA fatorial, DBC e DQL" exportam pela rota ClaRa.
+- **A tela "ANOVA fatorial, DBC e DQL" roda a ClaRa** (15/12/2026, Trilha
+  0.3.23, ClaRa 0.21.1), como a ANOVA de um fator: `experimento_clara_rodar()`
+  avalia a chamada que o projeto escreve, e as abas mostram `exibir_teste()`,
+  `exibir_resumo()`, `medir_efeito()`, `grafico_interacao()` (fatorial) ou
+  `grafico_medias()`/`grafico_pares()` (DBC e DQL), os resíduos e a chamada
+  com o R comum por baixo. O motor `trilha_anova_experimento()` ficou para
+  a Comunicação sem ClaRa e o replay; na tela, só valida as colunas e, no
+  DBC e no DQL, desenha o perfil dos blocos ou o croqui e avisa de blocos
+  incompletos ou subamostras. As frases da ClaRa trazem `*p*` (itálico do
+  Markdown); nas telas, `clara_frases_html()` as converte em `<em>`.
+- **ANCOVA em ClaRa** (14/12/2026, ClaRa 0.19.0, Trilha 0.3.19): a
+  ANCOVA sai pela própria `comparar_medias()`, com `covariavel = ` e
+  `rotulo_covariavel = ` (`resultado$nomes$analise` vale `"ancova"`,
+  classe `clara_ancova`): `lm(resposta ~ covariável + grupos)`, tabela Tipo
+  II (`car::Anova`), inclinação comum com IC, médias ajustadas na média da
+  covariável e Tukey pelo `emmeans`, e o paralelismo das retas entre os
+  pressupostos (interação covariável × grupos). Sem controle local nem
+  Welch. A figura principal é `grafico_retas_paralelas()`
+  (`mostrar_retas_livres = TRUE` mostra o paralelismo); `grafico_medias()`
+  recusa a ANCOVA. Na Trilha, a tela da ANCOVA foi reescrita no fluxo
+  Executar → Registrar (seletor de base e "Adicionar ao Projeto R", tipo
+  e `analise_id` `"ancova"`), e o molde `templates/ancova_clara/` usa
+  `exportacao_ancova_clara_chamada()`.
+- **Teste t de uma amostra e pareado em ClaRa** (14/12/2026, ClaRa 0.20.0,
+  Trilha 0.3.21): também pela própria `comparar_medias()`, por escolha do
+  professor, com `resposta = , referencia = ` (uma amostra) ou
+  `antes = , depois = ` (pareado; `rotulo_antes`, `rotulo_depois`). A
+  diferença do pareado é **depois menos antes**, e `"maior"` quer dizer
+  depois maior que antes; na tela, a Variável 1 é antes e a 2 é depois (o
+  caminho antigo fazia 1 menos 2). Análises `teste_t_uma_amostra` e
+  `teste_t_pareado`, sem letras; o pressuposto é a normalidade (da
+  resposta ou das diferenças), e `grafico_medias()` desenha as duas (a
+  referência tracejada; as linhas de cada indivíduo). As três formas da
+  tela do teste t rodam a ClaRa. O molde `templates/teste_t_sem_grupos_clara/`
+  usa `exportacao_t_sem_grupos_clara_chamada()`; os moldes antigos
+  `teste_t_uma_amostra/` e `teste_t_pareado/` ficam só para
+  `codigo_clara = FALSE`.
+- **Wilcoxon pareado em ClaRa** (15/12/2026, ClaRa 0.21.0, Trilha
+  0.3.22): o mesmo desenho, em `comparar_medianas(antes = , depois = )`
+  (`rotulo_antes`, `rotulo_depois`). A diferença é **depois menos antes**
+  e `"maior"` quer dizer depois maior que antes. Análise
+  `wilcoxon_pareado` (classe `clara_medianas`, sem letras): o deslocamento
+  é a estimativa de Hodges-Lehmann das diferenças, com IC; o p é exato com
+  menos de 50 pares e sem zeros nem empates em |d|; os pares iguais ficam
+  fora dos postos e são contados em `resultado$amostra$iguais`. São
+  precisos pelo menos 6 pares com diferença (com menos, o IC não existe).
+  O pressuposto é a simetria das diferenças, pelo coeficiente de
+  assimetria (acima de 1, sem o sinal, as frases avisam que o teste
+  compara a distribuição, não só a mediana); o efeito é a bisserial dos
+  postos. `grafico_medianas()` desenha os pares; `grafico_boxplot()` o
+  recusa. Na Trilha, a tela do Wilcoxon foi reescrita no fluxo Executar →
+  Registrar (tipo `wilcoxon_pareado`, `analise_id` `"np_wilcoxon_pareado"`;
+  Variável 1 é antes, a 2 é depois), e o molde
+  `templates/medianas_pareadas_clara/` usa
+  `exportacao_wilcoxon_clara_chamada()`. O caminho antigo
+  (`calcular_wilcoxon()`, Var1 − Var2) saiu da tela.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

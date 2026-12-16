@@ -157,6 +157,20 @@ exportado tem **um só QMD**, por decisão do professor:
   DBC e no DQL, desenha o perfil dos blocos ou o croqui e avisa de blocos
   incompletos ou subamostras. As frases da ClaRa trazem `*p*` (itálico do
   Markdown); nas telas, `clara_frases_html()` as converte em `<em>`.
+- **Estrutura da rota ClaRa na Trilha** (refatoração de 15/12/2026, Trilha
+  0.3.24, ClaRa 0.21.2). Telas: `modules/clara_tela.R` é o núcleo comum
+  (`clara_tela_rodar()`, `clara_tela_figura()`, `clara_tela_codigo()`,
+  `clara_tela_tabela()`, `clara_tela_titulo()`, `clara_frases_html()`); cada
+  tela só monta a chamada com a função do exportador. A **figura principal**
+  segue a mesma regra da chamada: sai de uma função só nas três formas
+  (`exportacao_grafico_medias_chamada()`, `exportacao_fatorial_clara_figura()`,
+  `exportacao_ancova_clara_figura()`, além das da regressão e das medianas),
+  e os moldes recebem `{{FIGURA_PRINCIPAL}}`; o
+  `test_clara_projeto_render.R` confere isso. No exportador, as rotas usam
+  as peças comuns (`exportacao_clara_rotulo()`, `exportacao_clara_execucao_unica()`,
+  `exportacao_clara_secoes()`, `exportacao_clara_readme_comum()`) e o
+  registro dos moldes, `molde_clara()`. Rota nova = parâmetros, chamada,
+  figura, textos e marcadores; o resto já existe.
 - **ANCOVA em ClaRa** (14/12/2026, ClaRa 0.19.0, Trilha 0.3.19): a
   ANCOVA sai pela própria `comparar_medias()`, com `covariavel = ` e
   `rotulo_covariavel = ` (`resultado$nomes$analise` vale `"ancova"`,

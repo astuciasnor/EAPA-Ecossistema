@@ -54,8 +54,11 @@ Welch com Games-Howell e automático, que sai escrito como
 nunca escolhe o teste sozinha) e o teste t de duas amostras saem **sempre em
 ClaRa**: desde a Fase 3 (10/10/2026) não há mais a caixa "Escrever o código
 em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
-demais análises ainda saem pelos moldes antigos, menos a regressão linear
-simples com uma reta só, o Mann-Whitney e o Kruskal-Wallis, que também saem em ClaRa (ver abaixo). A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
+descreve (regressão linear simples com uma reta só, Mann-Whitney,
+Kruskal-Wallis, DBC, DQL, fatorial, ANCOVA, teste t de uma amostra e
+pareado, Wilcoxon pareado e regressão logística binária), que também saem
+em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -222,6 +225,25 @@ exportado tem **um só QMD**, por decisão do professor:
   `templates/medianas_pareadas_clara/` usa
   `exportacao_wilcoxon_clara_chamada()`. O caminho antigo
   (`calcular_wilcoxon()`, Var1 − Var2) saiu da tela.
+- **Regressão logística binária em ClaRa** (17/12/2026, ClaRa 0.22.1,
+  Trilha 0.3.26): `prever_ocorrencia(resposta, preditor, evento = ,
+  probabilidades = , nome_pontos = )` ajusta o `glm` binomial, com o
+  **evento escrito** (a categoria que vale 1: texto, número ou
+  `TRUE`/`FALSE`; a ClaRa nunca escolhe sozinha), o teste da razão de
+  verossimilhança, a razão de chances com IC, AUC, R² de Nagelkerke e
+  McFadden e os pontos da curva com IC (`nome_pontos = "L"` dá L50 e L95,
+  como na maturação). Pressupostos: Hosmer-Lemeshow, Box-Tidwell e eventos
+  por preditor; na tabela, B e EP saem com quatro casas fixas. A figura
+  principal é `grafico_probabilidade()`. Na Trilha, a Logística Binária
+  ganhou tela própria, `modules/mod_logistica.R`, no fluxo Executar →
+  Registrar (seletor de base, tipo `regressao_logistica`, `analise_id`
+  `"logistic_regression"`), e o `mod_regression.R` ficou só com a regressão
+  linear. Com mais de duas categorias na resposta, a tela manda filtrar numa
+  base derivada. O molde `templates/logistica_clara/` usa
+  `exportacao_logistica_clara_chamada()`, e o carimbo conta cada categoria
+  da resposta e dá a média do preditor em cada uma. Ficam para depois, a
+  decidir com o artigo do professor: curvas por grupo (L50 por sexo) e
+  vários preditores.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

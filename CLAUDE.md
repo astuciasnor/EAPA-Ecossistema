@@ -276,6 +276,7 @@ EAPA-Ecossistema/              (pasta-mãe — D:\Claude\EAPA-Ecossistema)
 ├── eapa/                      # Livro Quarto (repo: astuciasnor/eapa + GitHub Pages)
 ├── EAPADados/                 # pacote R — DADOS de contexto
 ├── EAPACaderno/    # 4º subprojeto (set/2026) — projeto-modelo de análise em R, "a pé"
+├── PROJETOS_FUTUROS/          # ideias de projetos no molde da Trilha (quimiometria; estoques e séries)
 ├── ATIVIDADES/                 # avaliação por aprendizagem ativa, dados externos e rubricas
 └── APOIO/                      # documentação, curadoria de dados e ferramentas de apoio
 ```
@@ -691,7 +692,8 @@ escopo enxuto da v1. Não prometer cobertura total antes da hora.
 - *Multivariada:* PCA, agrupamentos (HCA).
 - *Mapas:* coroplético, pontos/estações, bolhas.
 - *Probabilidades:* distribuição normal, binomial.
-- *Séries temporais* (provisoriamente em Modelos de Regressão).
+- *Séries temporais:* saíram da Trilha na 0.3.28 junto com o planejamento
+  Monitoramento (código em `PROJETOS_FUTUROS/`).
 - *Comunicação de Resultados* (casca).
 
 **Candidatos fáceis e frequentes (2–3 entram na v1):**

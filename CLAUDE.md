@@ -58,8 +58,8 @@ demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, regressão logística binária, qui-quadrado de
-independência, uma proporção, aderência, duas
-proporções e McNemar), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+independência, uma proporção, aderência, duas proporções, McNemar, correlação,
+a descritiva com frequências, a potência e o Von Bertalanffy), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -115,8 +115,8 @@ exportado tem **um só QMD**, por decisão do professor:
   `relacionar_variaveis(resposta, preditor, ..., avaliar_autocorrelacao)`; a
   figura principal é `grafico_reta()`, e o grupo da tela só colore os pontos
   (`colorir_por`). O carimbo da regressão traz as linhas e as médias da
-  resposta e do preditor. Retas por grupo, potência e Von Bertalanffy seguem
-  no molde antigo `regressao_linear`;
+  resposta e do preditor. As retas por grupo seguem no molde antigo
+  `regressao_linear`; potência e Von Bertalanffy têm rota própria, adiante;
 - **Mann-Whitney em ClaRa** (10/10/2026, ClaRa 0.13.0): a tela do
   Mann-Whitney (agora com seletor de base, "Executar análise" e "Adicionar
   ao Projeto R") e o molde `TRILHA/inst/app/templates/medianas_clara/` usam
@@ -285,6 +285,43 @@ exportado tem **um só QMD**, por decisão do professor:
   o qui-quadrado com pelo menos 25 pares discordantes. O molde é
   `templates/duas_proporcoes_clara/`, com `exportacao_duas_clara_chamada()`. O
   Friedman ficou sozinho em `modules/mod_friedman.R`.
+- **Correlação em ClaRa** (24/12/2026, ClaRa 0.26.0, Trilha 0.3.31): a mesma
+  `relacionar_variaveis()`, com `variavel_x = , variavel_y = , correlacao =
+  "pearson" | "spearman"` no lugar de `resposta` e `preditor`, e a
+  `alternativa` escrita (`"maior"` é correlação positiva). Análises
+  `correlacao_pearson` e `correlacao_spearman`; o IC é sempre bilateral (Fisher
+  no r; Bonett e Wright no ρ), e `resultado$coeficientes` traz o r e o ρ lado a
+  lado. A figura principal é a função nova `grafico_dispersao()`:
+  `grafico_reta()` desenha uma regressão, e a correlação não tem resposta nem
+  reta. Não há Kendall nem método automático. A tela é
+  `modules/mod_correlacao.R` (tipo e `analise_id` `"correlacao"`, parâmetros
+  `variavel_1`, `variavel_2`, `metodo`, `hipotese`), e o molde,
+  `templates/correlacao_clara/`, com `exportacao_correlacao_clara_chamada()`.
+- **Descritiva e frequências em ClaRa** (24/12/2026, ClaRa 0.27.0, Trilha
+  0.3.32): `descrever_variaveis(variaveis, grupos = NULL, medida = "media" |
+  "mediana" | "frequencias", amplitude_classe = , acumulada = , rotulos = c(...))`,
+  com uma ou mais variáveis e até dois grupos. Não há teste: `exibir_teste()` e
+  `medir_efeito()` recusam, e a tabela sai de `exibir_resumo()`. A ClaRa avisa
+  quando a média não resume bem uma medida assimétrica, mas não troca. As figuras
+  são as que já existiam: `grafico_boxplot()` nas medidas e `grafico_proporcoes()`
+  nas frequências. A tela é `modules/mod_descritiva.R` ("Explorar e Visualizar >
+  Descritiva e frequências"; tipo e `analise_id` `"estatistica_descritiva"`), e o
+  molde, `templates/descricao_clara/`, com `exportacao_descricao_clara_chamada()`.
+  "Conhecer as Variáveis" continua sendo a exploração livre. Um registro antigo,
+  com `metricas` e sem `medida`, segue no caminho antigo.
+- **Curvas em ClaRa** (24/12/2026, ClaRa 0.28.0, Trilha 0.3.34):
+  `modelar_curva(resposta, preditor, curva = "potencia" | "von_bertalanffy",
+  referencia = NULL, ...)`, com a curva escrita na chamada. A potência se ajusta
+  pela reta dos logaritmos (`referencia = 3` testa a isometria; o ajuste traz o
+  fator de correção para a média); o Von Bertalanffy, por `nls()`, com o ponto de
+  partida automático e o IC de perfil, e uma mensagem que diz o que falta nos
+  dados quando não converge. A figura é `grafico_dispersao()`; `medir_efeito()`
+  recusa. A tela é `modules/mod_curva.R` (menu "Regressão Não Linear > Ajustar a
+  curva"; tipo `curva`, `analise_id` `"curva_potencia"` e
+  `"curva_von_bertalanffy"`), e o molde, `templates/curva_clara/`, com
+  `exportacao_curva_clara_chamada()`. Curva nova é uma entrada em cada lista:
+  `R/clara_curvas.R`, `curva_telas` e `exportacao_curva_clara_tipos`. As duas
+  curvas saíram da tela da regressão linear.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

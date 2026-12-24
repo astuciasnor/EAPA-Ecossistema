@@ -57,8 +57,8 @@ em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
 demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, ANCOVA, teste t de uma amostra e
-pareado, Wilcoxon pareado e regressão logística binária), que também saem
-em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+pareado, Wilcoxon pareado, regressão logística binária e qui-quadrado de
+independência), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -244,6 +244,23 @@ exportado tem **um só QMD**, por decisão do professor:
   da resposta e dá a média do preditor em cada uma. Ficam para depois, a
   decidir com o artigo do professor: curvas por grupo (L50 por sexo) e
   vários preditores.
+- **Qui-quadrado de independência em ClaRa** (24/12/2026, ClaRa 0.23.0,
+  Trilha 0.3.27): `comparar_proporcoes(resposta, grupos, frequencia = NULL,
+  teste = , evento = NULL)`, com o **teste escrito** (`"qui_quadrado"`,
+  `"exato"` ou `"monte_carlo"`), sem a correção de Yates. A tela tem o
+  "Automático, pela regra de Cochran", que escolhe como a ANOVA faz com o
+  Levene (`qui_escolher_teste()`), guarda a escolha em `teste_usado`, e é ela
+  que vai escrita no projeto. A categoria em destaque (`evento`) só muda
+  textos e figura. A figura principal é `grafico_proporcoes()`, e o tamanho
+  de efeito é o V de Cramér. A tela é `modules/mod_qui_quadrado.R` (tipo
+  `qui_quadrado`, `analise_id` `"np_qui_quadrado"`), com três fontes: uma
+  linha por observação, tabela já contada e tabela digitada; a digitada
+  vira a planilha do projeto (`exportacao_tabela_digitada()`). O molde é
+  `templates/proporcoes_clara/`, com `exportacao_proporcoes_clara_chamada()`,
+  e o carimbo conta cada categoria por grupo. O `mod_nonparametric.R` ficou
+  só com as medianas. O projeto com várias análises ainda usa
+  `trilha_qui_quadrado()`. A fila das próximas análises está em
+  `TRILHA/docs/PLANO_V1.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

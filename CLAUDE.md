@@ -58,7 +58,8 @@ demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, regressão logística binária, qui-quadrado de
-independência, uma proporção e aderência), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+independência, uma proporção, aderência, duas
+proporções e McNemar), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -271,8 +272,19 @@ exportado tem **um só QMD**, por decisão do professor:
   (tipos `proporcao_uma` e `qui_quadrado_aderencia`), com as três fontes do
   qui-quadrado; na aderência, o automático segue a regra de Cochran e guarda a
   escolha em `teste_usado`. O molde é `templates/proporcoes_referencia_clara/`,
-  com `exportacao_referencia_clara_chamada()`. O `mod_proporcoes.R` ficou só
-  com as duas proporções, até a sessão 3.
+  com `exportacao_referencia_clara_chamada()`.
+- **Duas proporções e McNemar em ClaRa** (24/12/2026, ClaRa 0.25.0, Trilha
+  0.3.30): também `comparar_proporcoes()`. Com dois grupos e o `evento`, a
+  análise continua `"proporcoes"` e ganha `resultado$diferenca` (primeiro grupo
+  menos o segundo, IC de Newcombe) e a `alternativa`, `"maior"` querendo dizer
+  maior no primeiro grupo. Com `antes = , depois = ` é o McNemar (análise
+  `"mcnemar"`), com `teste` `"qui_quadrado"` (sem correção de continuidade) ou
+  `"exato"`: a diferença é **depois menos antes** (IC de Bonett-Price) e o efeito
+  é o g de Cohen. As duas telas são `modules/mod_proporcoes.R`, com as três
+  fontes; no automático, a regra de Cochran nas duas proporções e, no McNemar,
+  o qui-quadrado com pelo menos 25 pares discordantes. O molde é
+  `templates/duas_proporcoes_clara/`, com `exportacao_duas_clara_chamada()`. O
+  Friedman ficou sozinho em `modules/mod_friedman.R`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

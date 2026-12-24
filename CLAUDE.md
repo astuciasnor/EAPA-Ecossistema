@@ -57,8 +57,8 @@ em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
 demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, ANCOVA, teste t de uma amostra e
-pareado, Wilcoxon pareado, regressão logística binária e qui-quadrado de
-independência), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+pareado, Wilcoxon pareado, regressão logística binária, qui-quadrado de
+independência, uma proporção e aderência), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -261,6 +261,18 @@ exportado tem **um só QMD**, por decisão do professor:
   só com as medianas. O projeto com várias análises ainda usa
   `trilha_qui_quadrado()`. A fila das próximas análises está em
   `TRILHA/docs/PLANO_V1.md`.
+- **Uma proporção e aderência em ClaRa** (24/12/2026, ClaRa 0.24.0, Trilha
+  0.3.29): a mesma `comparar_proporcoes()`, sem grupos, com `referencia = `. Um
+  número, com o `evento`, é o binomial exato de uma proporção (`alternativa`
+  escrita); um número por categoria (`c("Fêmea" = 1, "Macho" = 1)`) é a
+  aderência, com `teste` `"qui_quadrado"`, `"exato"` (duas categorias) ou
+  `"monte_carlo"`. O efeito é o h ou o w de Cohen, e `grafico_proporcoes()`
+  desenha a referência. As duas telas são `modules/mod_proporcoes_referencia.R`
+  (tipos `proporcao_uma` e `qui_quadrado_aderencia`), com as três fontes do
+  qui-quadrado; na aderência, o automático segue a regra de Cochran e guarda a
+  escolha em `teste_usado`. O molde é `templates/proporcoes_referencia_clara/`,
+  com `exportacao_referencia_clara_chamada()`. O `mod_proporcoes.R` ficou só
+  com as duas proporções, até a sessão 3.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

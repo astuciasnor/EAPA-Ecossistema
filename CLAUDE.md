@@ -309,19 +309,27 @@ exportado tem **um só QMD**, por decisão do professor:
   molde, `templates/descricao_clara/`, com `exportacao_descricao_clara_chamada()`.
   "Conhecer as Variáveis" continua sendo a exploração livre. Um registro antigo,
   com `metricas` e sem `medida`, segue no caminho antigo.
-- **Curvas em ClaRa** (24/12/2026, ClaRa 0.28.0, Trilha 0.3.34):
-  `modelar_curva(resposta, preditor, curva = "potencia" | "von_bertalanffy",
+- **Curvas em ClaRa** (25/12/2026, ClaRa 0.29.0, Trilha 0.3.35):
+  `modelar_curva(resposta, preditor, curva = "potencia" | "von_bertalanffy" |
+  "logistica" | "exponencial" | "logaritmica" | "polinomial", grau = NULL,
   referencia = NULL, ...)`, com a curva escrita na chamada. A potência se ajusta
   pela reta dos logaritmos (`referencia = 3` testa a isometria; o ajuste traz o
   fator de correção para a média); o Von Bertalanffy, por `nls()`, com o ponto de
   partida automático e o IC de perfil, e uma mensagem que diz o que falta nos
-  dados quando não converge. A figura é `grafico_dispersao()`; `medir_efeito()`
+  dados quando não converge; a logística segue o mesmo caminho e só descreve
+  crescimento. A exponencial se ajusta na reta de ln(y); a logarítmica e a polinomial,
+  por `lm()`. Na polinomial, o `grau` (2 ou 3) é obrigatório, `resultado$teste` é o do
+  termo de maior grau e `resultado$vertice` só vai ao texto se o seu IC cabe na faixa
+  medida. A figura é `grafico_dispersao()`; `medir_efeito()`
   recusa. A tela é `modules/mod_curva.R` (menu "Regressão Não Linear > Ajustar a
-  curva"; tipo `curva`, `analise_id` `"curva_potencia"` e
-  `"curva_von_bertalanffy"`), e o molde, `templates/curva_clara/`, com
+  curva"; tipo `curva`, `analise_id` `"curva_"` mais o nome
+  da curva), e o molde, `templates/curva_clara/`, com
   `exportacao_curva_clara_chamada()`. Curva nova é uma entrada em cada lista:
-  `R/clara_curvas.R`, `curva_telas` e `exportacao_curva_clara_tipos`. As duas
-  curvas saíram da tela da regressão linear.
+  `R/clara_curvas.R`, `curva_telas` e `exportacao_curva_clara_tipos`, mais o
+  painel no `app.R` (`curva_painel()`). "Descobrindo o Modelo"
+  (`mod_model_discovery.R`) ordena a reta e as curvas pelo AICc na unidade da
+  resposta (nas de ln(y), soma 2 × Σ ln y); nunca comparar o R² de ln(y) com o de y.
+  Não vai para o Projeto R: vai a curva escolhida.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

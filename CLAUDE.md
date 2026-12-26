@@ -61,7 +61,7 @@ demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
-independência, uma proporção, aderência, duas proporções, McNemar, correlação,
+independência, uma proporção, aderência, duas proporções, McNemar, correlação, contagens,
 a descritiva com frequências, a potência, o Von Bertalanffy e as variâncias), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
@@ -392,6 +392,19 @@ exportado tem **um só QMD**, por decisão do professor:
   escolha fica em `normalidade_usada`. O molde é `templates/variancias_clara/`, com
   `exportacao_variancias_clara_chamada()`. Quem quer comparar médias não começa por aqui.
   Decisões em `TRILHA/docs/VARIANCIAS.md`.
+- **Contagens em ClaRa** (26/12/2026, ClaRa 0.35.0, Trilha 0.3.42): a mesma
+  `relacionar_variaveis()`, com `familia = "poisson" | "binomial_negativa"`, sempre escrita
+  (análise `"contagem"`, classe `clara_contagem`). `esforco = ` recebe o valor medido (o *offset*;
+  `rotulo_esforco = "hora"` dá "por hora"), e `ajustar_por = ` desconta uma variável, sem
+  interação. O efeito é a razão de taxas; o teste é a razão de verossimilhança, com Tukey a partir
+  de três categorias. `resultado$caminhos` põe as duas famílias lado a lado; a dispersão e os
+  zeros são comparados com simulações do modelo. A figura é `grafico_medias()`, com categorias, ou
+  `grafico_dispersao()`, com preditor numérico. CPUE, 0/1 e medidas são recusadas com a indicação
+  do que usar. A tela é `modules/mod_regressao_contagem.R` (tipos `regressao_poisson` e
+  `regressao_binomial_negativa`, `analise_id` `regressao_contagem`); no automático, o teste entre
+  as duas famílias escolhe, e a escolha fica em `familia_usada`. O molde é
+  `templates/contagem_clara/`, com `exportacao_contagem_clara_chamada()`. Decisões em
+  `TRILHA/docs/CONTAGENS.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

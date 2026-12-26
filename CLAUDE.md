@@ -22,6 +22,9 @@ neste arquivo valem como o nome antigo da mesma ferramenta.
   arquivado no GitHub, só para leitura; não copiar mudanças para ela.
 - Mudança na ClaRa: no repositório `ClaRa/` (`cluberufpa/ClaRa`) e copiada
   para `TRILHA/inst/app/templates/clara/`.
+- Sessão da fila da V1 (`TRILHA/docs/PLANO_V1.md`): antes de qualquer outra coisa, a
+  sessão renomeia a si mesma para "Sessão N: Título" (`set_session_title`, `"self"`), e
+  todo prompt de sessão começa com esse nome e essa ordem.
 - Instalar a Trilha: `source("https://raw.githubusercontent.com/cluberufpa/trilha/main/instalar_trilha.R")`,
   abrir com `trilha::run_app()`.
 - O EAPADados continua em `astuciasnor/EAPADados`.

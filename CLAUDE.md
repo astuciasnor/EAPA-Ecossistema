@@ -62,7 +62,7 @@ descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação,
-a descritiva com frequências, a potência e o Von Bertalanffy), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+a descritiva com frequências, a potência, o Von Bertalanffy e as variâncias), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -381,6 +381,17 @@ exportado tem **um só QMD**, por decisão do professor:
   `modules/mod_parcelas.R` (tipo e `analise_id` `parcelas_subdivididas`), e o molde,
   `templates/parcelas_clara/`, com `exportacao_parcelas_clara_chamada()`. Decisões em
   `TRILHA/docs/PARCELAS_SUBDIVIDIDAS.md`.
+- **Variâncias em ClaRa** (26/12/2026, ClaRa 0.34.0, Trilha 0.3.41): função nova,
+  `comparar_variancias(resposta, grupos = | dp_referencia = , normalidade = TRUE | FALSE)`
+  (análises `"duas_variancias"` e `"uma_variancia"`). A referência é um desvio padrão. Com
+  `normalidade = TRUE` concluem o F ou o qui-quadrado; com `FALSE`, o Levene centrado na
+  mediana com o IC de Bonett, ou o método de Bonett. `resultado$caminhos` mostra os dois, e
+  `textos$cv` compara a variação relativa quando as médias são muito diferentes. A figura é
+  `grafico_boxplot()`, com a barra da média ± DP. A tela é `modules/mod_variancias.R` (tipos
+  `qui_quadrado_variancia` e `teste_f_variancias`); no automático, o Shapiro-Wilk escolhe, e a
+  escolha fica em `normalidade_usada`. O molde é `templates/variancias_clara/`, com
+  `exportacao_variancias_clara_chamada()`. Quem quer comparar médias não começa por aqui.
+  Decisões em `TRILHA/docs/VARIANCIAS.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

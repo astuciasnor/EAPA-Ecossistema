@@ -59,7 +59,7 @@ ClaRa**: desde a Fase 3 (10/10/2026) não há mais a caixa "Escrever o código
 em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
 demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
-Kruskal-Wallis, DBC, DQL, fatorial, ANCOVA, teste t de uma amostra e
+Kruskal-Wallis, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação,
 a descritiva com frequências, a potência e o Von Bertalanffy), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
@@ -370,6 +370,17 @@ exportado tem **um só QMD**, por decisão do professor:
   `modules/mod_anova_mista.R` (tipo `anova_mista_subamostras`, `analise_id`
   `anova_mista`), e o molde, `templates/subamostras_clara/`, com
   `exportacao_subamostras_clara_chamada()`.
+- **Parcelas subdivididas em ClaRa** (26/12/2026, ClaRa 0.33.0, Trilha 0.3.40):
+  `comparar_fatores(parcela = , rotulo_parcela = )`, com ou sem `blocos` (análise
+  `"parcelas_subdivididas"`). O `fator_a` é o da parcela, testado com o erro entre parcelas;
+  o `fator_b` e a interação, com o erro entre subparcelas. A conclusão vem do `aov()` com
+  `Error()`, e o modelo misto confere; se discordarem, relatam-se os dois. A parcela sem
+  alguma subparcela sai inteira (`resultado$incompletas`). Tukey com o erro de cada
+  comparação (`resultado$erros`). `resultado$caminhos` põe ao lado o fatorial de erro
+  único, que aparece na tela e no roteiro, nunca no Word. A tela é
+  `modules/mod_parcelas.R` (tipo e `analise_id` `parcelas_subdivididas`), e o molde,
+  `templates/parcelas_clara/`, com `exportacao_parcelas_clara_chamada()`. Decisões em
+  `TRILHA/docs/PARCELAS_SUBDIVIDIDAS.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

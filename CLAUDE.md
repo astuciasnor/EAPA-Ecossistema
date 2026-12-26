@@ -57,7 +57,7 @@ em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
 demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, ANCOVA, teste t de uma amostra e
-pareado, Wilcoxon pareado, regressão logística binária, qui-quadrado de
+pareado, Wilcoxon pareado, Friedman, medidas repetidas, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação,
 a descritiva com frequências, a potência e o Von Bertalanffy), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
@@ -115,8 +115,19 @@ exportado tem **um só QMD**, por decisão do professor:
   `relacionar_variaveis(resposta, preditor, ..., avaliar_autocorrelacao)`; a
   figura principal é `grafico_reta()`, e o grupo da tela só colore os pontos
   (`colorir_por`). O carimbo da regressão traz as linhas e as médias da
-  resposta e do preditor. As retas por grupo seguem no molde antigo
-  `regressao_linear`; potência e Von Bertalanffy têm rota própria, adiante;
+  resposta e do preditor. As retas por grupo têm rota
+  própria (item abaixo); potência e Von Bertalanffy têm rota própria, adiante;
+- **Retas por grupo em ClaRa** (25/12/2026, ClaRa 0.30.0, Trilha 0.3.37): a mesma
+  `relacionar_variaveis()`, com `grupos = ` e `rotulo_grupos = ` (análise
+  `"regressao_grupos"`, classe `clara_retas`). Duas perguntas em ordem: as inclinações diferem (F da
+  interação)? Se não, as alturas diferem (paralelas contra uma reta só)? A resposta
+  está em `resultado$conclusao` (`"inclinacoes_diferentes"`, `"paralelas"`,
+  `"uma_reta"`), e `textos$proximo_passo` liga à ANCOVA, que supõe retas paralelas.
+  `resultado$modelo` é sempre o de uma reta por grupo. A tela é a da regressão linear,
+  com a caixa "Ajustar uma reta por grupo" (desmarcada, o grupo só colore os pontos), e
+  o molde, `templates/retas_clara/`, com a mesma `exportacao_regressao_clara_chamada()`.
+  Em `templates/regressao_linear/` restam o `analise.R` do projeto com várias análises
+  e os arquivos de apoio que outros moldes copiam.
 - **Mann-Whitney em ClaRa** (10/10/2026, ClaRa 0.13.0): a tela do
   Mann-Whitney (agora com seletor de base, "Executar análise" e "Adicionar
   ao Projeto R") e o molde `TRILHA/inst/app/templates/medianas_clara/` usam
@@ -330,6 +341,22 @@ exportado tem **um só QMD**, por decisão do professor:
   (`mod_model_discovery.R`) ordena a reta e as curvas pelo AICc na unidade da
   resposta (nas de ln(y), soma 2 × Σ ln y); nunca comparar o R² de ln(y) com o de y.
   Não vai para o Projeto R: vai a curva escolhida.
+
+- **Friedman e medidas repetidas em ClaRa** (26/12/2026, ClaRa 0.31.0, Trilha
+  0.3.38): `comparar_medianas(individuo = )` (análise `"friedman"`) e
+  `comparar_medias(individuo = , esfericidade = )` (análise `"medidas_repetidas"`),
+  no formato longo e com três ou mais condições; com duas, a ClaRa manda usar
+  `antes` e `depois`. Quem não tem todas as medidas sai inteiro
+  (`resultado$incompletos`). Friedman: pares pelos postos médios (Dunn para medidas
+  repetidas, `ajuste_p`), letra no posto médio e W de Kendall. Medidas repetidas:
+  `esfericidade = FALSE` corrige por Greenhouse-Geisser, `TRUE` não corrige; pares por
+  t pareado com Bonferroni; η² parcial e generalizado. Não é o DBC: a conta do F é a
+  mesma, mas lá as parcelas do bloco são unidades diferentes, com sorteio. As duas
+  telas são `modules/mod_repetidas.R` (tipos `friedman` e `anova_medidas_repetidas`,
+  com `bloco`/`condicao` e `sujeito`/`momento`); no automático, o Mauchly escolhe a
+  correção e a escolha fica em `esfericidade_usada`. Os moldes são
+  `templates/friedman_clara/` e `templates/repetidas_clara/`, com
+  `exportacao_repetidas_clara_chamada()`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

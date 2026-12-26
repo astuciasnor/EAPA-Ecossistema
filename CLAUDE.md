@@ -57,7 +57,7 @@ em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
 demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, ANCOVA, teste t de uma amostra e
-pareado, Wilcoxon pareado, Friedman, medidas repetidas, regressão logística binária, qui-quadrado de
+pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação,
 a descritiva com frequências, a potência e o Von Bertalanffy), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
@@ -357,6 +357,16 @@ exportado tem **um só QMD**, por decisão do professor:
   correção e a escolha fica em `esfericidade_usada`. Os moldes são
   `templates/friedman_clara/` e `templates/repetidas_clara/`, com
   `exportacao_repetidas_clara_chamada()`.
+- **ANOVA com subamostras em ClaRa** (26/12/2026, ClaRa 0.32.0, Trilha 0.3.39):
+  `comparar_medias(unidade = , rotulo_unidade = )` (análise `"subamostras"`), quando cada
+  unidade (tanque, praia, local) está num grupo só e tem várias subamostras. A conclusão,
+  o Tukey, as letras e o η² vêm da ANOVA das **médias por unidade**; o modelo misto
+  (`nlme::lme`) confere, e, se discordarem, relatam-se os dois. `resultado$caminhos` põe
+  as duas contas ao lado da pseudorreplicação, que aparece na tela e no roteiro, nunca no
+  Word. A correlação intraclasse sai em `medir_efeito()`. Sem Welch. A tela é
+  `modules/mod_anova_mista.R` (tipo `anova_mista_subamostras`, `analise_id`
+  `anova_mista`), e o molde, `templates/subamostras_clara/`, com
+  `exportacao_subamostras_clara_chamada()`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

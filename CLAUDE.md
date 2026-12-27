@@ -62,7 +62,7 @@ descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação, contagens,
-a descritiva com frequências, a potência, o Von Bertalanffy e as variâncias), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias e a PCA), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -405,6 +405,17 @@ exportado tem **um só QMD**, por decisão do professor:
   as duas famílias escolhe, e a escolha fica em `familia_usada`. O molde é
   `templates/contagem_clara/`, com `exportacao_contagem_clara_chamada()`. Decisões em
   `TRILHA/docs/CONTAGENS.md`.
+- **PCA em ClaRa** (26/12/2026, ClaRa 0.36.0, Trilha 0.3.43): função nova,
+  `explorar_semelhancas(variaveis = , metodo = "pca", padronizar = , componentes = )` (análise
+  `"pca"`), a quinta e última até a V1; agrupamentos, k-means e NMDS entram por `metodo = `. As
+  três escolhas vão sempre escritas. Não há teste. `resultado$retencao` compara a análise paralela
+  com o autovalor maior que 1, e `resultado$caminhos`, a PCA com e sem padronizar. A figura
+  principal é o mapa, `grafico_dispersao(eixos = , setas = , colorir_por = )`; a variação
+  explicada sai de `grafico_proporcoes()`, e as cargas, de `exibir_resumo()`. O grupo só dá cor.
+  Só entram linhas completas. A tela é `modules/mod_pca.R` (tipo e `analise_id` `pca`); no
+  automático, a análise paralela escolhe, e a escolha fica em `componentes_usadas`. O molde é
+  `templates/pca_clara/`, com `exportacao_pca_clara_chamada()`. Decisões em
+  `TRILHA/docs/PCA.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

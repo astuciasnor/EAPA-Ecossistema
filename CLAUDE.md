@@ -62,7 +62,7 @@ descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação, contagens,
-a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias e a PCA), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias, a PCA e os agrupamentos), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -416,6 +416,17 @@ exportado tem **um só QMD**, por decisão do professor:
   automático, a análise paralela escolhe, e a escolha fica em `componentes_usadas`. O molde é
   `templates/pca_clara/`, com `exportacao_pca_clara_chamada()`. Decisões em
   `TRILHA/docs/PCA.md`.
+- **Agrupamento hierárquico em ClaRa** (26/12/2026, ClaRa 0.37.0, Trilha 0.3.44): a mesma
+  `explorar_semelhancas()`, com `metodo = "hierarquico"` (análise `"hierarquico"`). `padronizar`,
+  `distancia` (`"euclidiana"` ou `"manhattan"`), `ligacao` (`"ward"`, `"media"` ou `"completa"`) e
+  `numero_grupos` vão sempre escritos; 1 deixa a árvore sem corte. O método sempre forma grupos:
+  `resultado$sugestao` compara a silhueta com a de nuvens sem grupos, e o automático da tela pode não
+  cortar (a escolha fica em `numero_grupos_usado`). `grupo_conhecido = ` só compara, pelo Rand
+  ajustado, sem teste; nada de ANOVA nas variáveis que formaram os grupos. A figura é
+  `grafico_dendrograma()`, a sexta função nova, aprovada pelo professor; `grafico_dispersao()` dá o
+  mapa da PCA com as cores dos grupos. A tela é `modules/mod_hca.R` (tipo e `analise_id` `hca`), e o
+  molde, `templates/agrupamentos_clara/`, com `exportacao_hca_clara_chamada()`. Decisões em
+  `TRILHA/docs/AGRUPAMENTOS.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

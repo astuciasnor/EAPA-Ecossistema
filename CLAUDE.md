@@ -59,7 +59,7 @@ ClaRa**: desde a Fase 3 (10/10/2026) não há mais a caixa "Escrever o código
 em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
 demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
-Kruskal-Wallis, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
+Kruskal-Wallis, regressão linear múltipla, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação, contagens,
 a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias, a PCA, o agrupamento hierárquico, o k-means, a PCoA, o NMDS e a PERMANOVA), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
@@ -454,6 +454,16 @@ exportado tem **um só QMD**, por decisão do professor:
   fatores, blocos e medidas repetidas ficam para a 1.1. A tela é `modules/mod_permanova.R` (tipo e
   `analise_id` `permanova`), e o molde, `templates/permanova_clara/`. Decisões em
   `TRILHA/docs/PERMANOVA.md`.
+- **Regressão linear múltipla em ClaRa** (27/12/2026, ClaRa 0.41.0, Trilha 0.3.48): função própria,
+  `modelar_resposta(resposta = , preditores = c(...), referencia = c(coluna = "categoria"))`, análise
+  `"regressao_multipla"`. Preditores numéricos e de categorias; a referência vai sempre escrita. Sem
+  *stepwise*: `resultado$comparacao` só mostra o AIC sem cada preditor, e a tela não marca nenhum. A
+  importância é o R² parcial; a colinearidade, o VIF (10 ou mais: não ler os coeficientes um a um).
+  `resultado$caminhos` refaz cada coeficiente sozinho, com HC3 e sem a linha de maior distância de Cook.
+  A figura é `grafico_dispersao()`, um painel por preditor numérico, com os outros na média. A tela é
+  `modules/mod_regressao_multipla.R` (tipo e `analise_id` `regressao_multipla`), e o molde,
+  `templates/multipla_clara/`, com `exportacao_multipla_clara_chamada()`. Decisões em
+  `TRILHA/docs/REGRESSAO_MULTIPLA.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

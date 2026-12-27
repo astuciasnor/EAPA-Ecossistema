@@ -59,7 +59,7 @@ ClaRa**: desde a Fase 3 (10/10/2026) não há mais a caixa "Escrever o código
 em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
 demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
-Kruskal-Wallis, regressão linear múltipla, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
+Kruskal-Wallis, regressão linear múltipla, superfície de resposta, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação, contagens,
 a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias, a PCA, o agrupamento hierárquico, o k-means, a PCoA, o NMDS e a PERMANOVA), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
@@ -464,6 +464,15 @@ exportado tem **um só QMD**, por decisão do professor:
   `modules/mod_regressao_multipla.R` (tipo e `analise_id` `regressao_multipla`), e o molde,
   `templates/multipla_clara/`, com `exportacao_multipla_clara_chamada()`. Decisões em
   `TRILHA/docs/REGRESSAO_MULTIPLA.md`.
+- **Superfície de resposta em ClaRa** (27/12/2026, ClaRa 0.42.0, Trilha 0.3.49): função própria,
+  `modelar_superficie(resposta = , preditores = c(a, b), avaliar_falta_de_ajuste = FALSE)`, análise
+  `"superficie"`, só com dois preditores numéricos. Ajuste de -1 a 1, coeficientes nas duas escalas. Testes
+  em ordem: a superfície, a segunda ordem, a interação, cada preditor inteiro. A falta de ajuste só com
+  `TRUE`: só o pesquisador sabe se as repetições são unidades separadas. `resultado$conclusao` diz se o
+  ponto se relata (`"maximo"`, `"minimo"`) ou por que não (`"sem_curva"`, `"sela"`, `"fora_da_regiao"`,
+  `"impreciso"`). A figura é a função nova `grafico_contornos()`, em branco onde não há dados. A tela é
+  `modules/mod_superficie.R` (tipo e `analise_id` `superficie`), e o molde, `templates/superficie_clara/`,
+  com `exportacao_superficie_clara_chamada()`. Decisões em `TRILHA/docs/SUPERFICIE_DE_RESPOSTA.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

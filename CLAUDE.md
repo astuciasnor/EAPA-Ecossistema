@@ -62,7 +62,7 @@ descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação, contagens,
-a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias, a PCA, o agrupamento hierárquico e o k-means), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias, a PCA, o agrupamento hierárquico, o k-means, a PCoA, o NMDS e a PERMANOVA), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -437,6 +437,24 @@ exportado tem **um só QMD**, por decisão do professor:
   `grafico_dispersao()`, com o número de cada grupo no centro. A tela é a mesma
   `modules/mod_agrupamentos.R`, com `metodo = "kmeans"` (tipo e `analise_id` `kmeans`), e o molde,
   `templates/kmeans_clara/`, com a mesma `exportacao_hca_clara_chamada()`.
+- **PCoA e NMDS em ClaRa** (27/12/2026, ClaRa 0.39.0, Trilha 0.3.46): a mesma `explorar_semelhancas()`,
+  com `metodo = "pcoa"` (métrico) ou `"nmds"` (não métrico), sem função nova. `distancia`, `dimensoes`
+  (2 ou 3) e, conforme a distância, `padronizar` (euclidiana, Manhattan) ou `transformar = "raiz" |
+  "nenhuma"` (Bray-Curtis) vão escritos; a Jaccard usa só a presença. Bray-Curtis e Jaccard valem também
+  no hierárquico, sem a Ward. A figura é `grafico_dispersao(contorno = )`; o contorno é a volta dos
+  pontos, e não uma elipse. `resultado$caminhos` compara os dois mapas. Stress perto de zero é aviso, e
+  não elogio. A tela é `modules/mod_escalonamentos.R` (tipo e `analise_id` `escalonamento`), e o molde,
+  `templates/escalonamentos_clara/`. A lista de variáveis e a distância são o bloco comum
+  `modules/escolhas_distancia.R`; com `prefixo`, a chamada sai `starts_with("n_")`. Decisões em
+  `TRILHA/docs/ESCALONAMENTOS.md`.
+- **PERMANOVA em ClaRa** (27/12/2026, ClaRa 0.39.0, Trilha 0.3.46): `comparar_medias(variaveis = ,
+  grupos = , unidade = NULL, distancia = , permutacoes = , semente = , ajuste_p = )`, análise
+  `"permanova"`. A dispersão (`betadisper`) sai sempre junto, e `resultado$conclusao` lê as duas. Só se
+  sorteia o que é independente: com `unidade`, entra a média das subamostras, e a pseudorreplicação
+  aparece na tela e no roteiro, nunca no Word. Os pares trazem o menor p possível. Um fator só; dois
+  fatores, blocos e medidas repetidas ficam para a 1.1. A tela é `modules/mod_permanova.R` (tipo e
+  `analise_id` `permanova`), e o molde, `templates/permanova_clara/`. Decisões em
+  `TRILHA/docs/PERMANOVA.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

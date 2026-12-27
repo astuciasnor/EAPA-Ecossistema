@@ -299,10 +299,9 @@ exportado tem **um só QMD**, por decisão do professor:
   o qui-quadrado com pelo menos 25 pares discordantes. O molde é
   `templates/duas_proporcoes_clara/`, com `exportacao_duas_clara_chamada()`. O
   Friedman ficou sozinho em `modules/mod_friedman.R`.
-- **Correlação em ClaRa** (24/12/2026, ClaRa 0.26.0, Trilha 0.3.31): a mesma
-  `relacionar_variaveis()`, com `variavel_x = , variavel_y = , correlacao =
-  "pearson" | "spearman"` no lugar de `resposta` e `preditor`, e a
-  `alternativa` escrita (`"maior"` é correlação positiva). Análises
+- **Correlação em ClaRa** (24/12/2026, ClaRa 0.26.0, Trilha 0.3.31; função
+  própria desde a ClaRa 0.40.0): `correlacionar(variavel_x = , variavel_y = ,
+  metodo = "pearson" | "spearman")`, com a `alternativa` escrita (`"maior"` é correlação positiva). Análises
   `correlacao_pearson` e `correlacao_spearman`; o IC é sempre bilateral (Fisher
   no r; Bonett e Wright no ρ), e `resultado$coeficientes` traz o r e o ρ lado a
   lado. A figura principal é a função nova `grafico_dispersao()`:
@@ -407,7 +406,7 @@ exportado tem **um só QMD**, por decisão do professor:
   `TRILHA/docs/CONTAGENS.md`.
 - **PCA em ClaRa** (26/12/2026, ClaRa 0.36.0, Trilha 0.3.43): função nova,
   `explorar_semelhancas(variaveis = , metodo = "pca", padronizar = , componentes = )` (análise
-  `"pca"`), a quinta e última até a V1; agrupamentos, k-means e NMDS entram por `metodo = `. As
+  `"pca"`), só para os mapas; PCoA e NMDS entram por `metodo = `. As
   três escolhas vão sempre escritas. Não há teste. `resultado$retencao` compara a análise paralela
   com o autovalor maior que 1, e `resultado$caminhos`, a PCA com e sem padronizar. A figura
   principal é o mapa, `grafico_dispersao(eixos = , setas = , colorir_por = )`; a variação
@@ -416,19 +415,19 @@ exportado tem **um só QMD**, por decisão do professor:
   automático, a análise paralela escolhe, e a escolha fica em `componentes_usadas`. O molde é
   `templates/pca_clara/`, com `exportacao_pca_clara_chamada()`. Decisões em
   `TRILHA/docs/PCA.md`.
-- **Agrupamento hierárquico em ClaRa** (26/12/2026, ClaRa 0.37.0, Trilha 0.3.44): a mesma
-  `explorar_semelhancas()`, com `metodo = "hierarquico"` (análise `"hierarquico"`). `padronizar`,
+- **Agrupamento hierárquico em ClaRa** (26/12/2026, ClaRa 0.37.0, Trilha 0.3.44; função própria
+  desde a ClaRa 0.40.0): `formar_grupos()`, com `metodo = "hierarquico"` (análise `"hierarquico"`). `padronizar`,
   `distancia` (`"euclidiana"` ou `"manhattan"`), `ligacao` (`"ward"`, `"media"` ou `"completa"`) e
   `numero_grupos` vão sempre escritos; 1 deixa a árvore sem corte. O método sempre forma grupos:
   `resultado$sugestao` compara a silhueta com a de nuvens sem grupos, e o automático da tela pode não
   cortar (a escolha fica em `numero_grupos_usado`). `grupo_conhecido = ` só compara, pelo Rand
   ajustado, sem teste; nada de ANOVA nas variáveis que formaram os grupos. A figura é
-  `grafico_dendrograma()`, a sexta função nova, aprovada pelo professor; `grafico_dispersao()` dá o
+  `grafico_dendrograma()`; `grafico_dispersao()` dá o
   mapa da PCA com as cores dos grupos. A tela é `modules/mod_agrupamentos.R` (tipo e `analise_id` `hca`), e o
   molde, `templates/agrupamentos_clara/`, com `exportacao_hca_clara_chamada()`. Decisões em
   `TRILHA/docs/AGRUPAMENTOS.md`.
 - **K-means em ClaRa** (27/12/2026, ClaRa 0.38.0, Trilha 0.3.45): a mesma
-  `explorar_semelhancas()`, com `metodo = "kmeans"` (análise `"kmeans"`), sem função nova. Só
+  `formar_grupos()`, com `metodo = "kmeans"` (análise `"kmeans"`). Só
   `padronizar` e `numero_grupos` vão escritos; `distancia` e `ligacao` são recusadas (o centro é uma
   média, que só combina com a euclidiana). São 50 começos com semente fixa, e `resultado$comecos`
   mostra o que um começo só daria. O número de grupos segue a regra do hierárquico; com 1, ninguém é
@@ -438,7 +437,7 @@ exportado tem **um só QMD**, por decisão do professor:
   `modules/mod_agrupamentos.R`, com `metodo = "kmeans"` (tipo e `analise_id` `kmeans`), e o molde,
   `templates/kmeans_clara/`, com a mesma `exportacao_hca_clara_chamada()`.
 - **PCoA e NMDS em ClaRa** (27/12/2026, ClaRa 0.39.0, Trilha 0.3.46): a mesma `explorar_semelhancas()`,
-  com `metodo = "pcoa"` (métrico) ou `"nmds"` (não métrico), sem função nova. `distancia`, `dimensoes`
+  com `metodo = "pcoa"` (métrico) ou `"nmds"` (não métrico). `distancia`, `dimensoes`
   (2 ou 3) e, conforme a distância, `padronizar` (euclidiana, Manhattan) ou `transformar = "raiz" |
   "nenhuma"` (Bray-Curtis) vão escritos; a Jaccard usa só a presença. Bray-Curtis e Jaccard valem também
   no hierárquico, sem a Ward. A figura é `grafico_dispersao(contorno = )`; o contorno é a volta dos
@@ -447,8 +446,8 @@ exportado tem **um só QMD**, por decisão do professor:
   `templates/escalonamentos_clara/`. A lista de variáveis e a distância são o bloco comum
   `modules/escolhas_distancia.R`; com `prefixo`, a chamada sai `starts_with("n_")`. Decisões em
   `TRILHA/docs/ESCALONAMENTOS.md`.
-- **PERMANOVA em ClaRa** (27/12/2026, ClaRa 0.39.0, Trilha 0.3.46): `comparar_medias(variaveis = ,
-  grupos = , unidade = NULL, distancia = , permutacoes = , semente = , ajuste_p = )`, análise
+- **PERMANOVA em ClaRa** (27/12/2026, ClaRa 0.39.0, Trilha 0.3.46; função própria
+  desde a ClaRa 0.40.0): `comparar_perfis(variaveis = , grupos = , unidade = NULL, distancia = , permutacoes = , semente = , ajuste_p = )`, análise
   `"permanova"`. A dispersão (`betadisper`) sai sempre junto, e `resultado$conclusao` lê as duas. Só se
   sorteia o que é independente: com `unidade`, entra a média das subamostras, e a pseudorreplicação
   aparece na tela e no roteiro, nunca no Word. Os pares trazem o menor p possível. Um fator só; dois

@@ -62,7 +62,7 @@ descreve (regressão linear simples com uma reta só, Mann-Whitney,
 Kruskal-Wallis, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação, contagens,
-a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias, a PCA e os agrupamentos), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias, a PCA, o agrupamento hierárquico e o k-means), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -424,9 +424,19 @@ exportado tem **um só QMD**, por decisão do professor:
   cortar (a escolha fica em `numero_grupos_usado`). `grupo_conhecido = ` só compara, pelo Rand
   ajustado, sem teste; nada de ANOVA nas variáveis que formaram os grupos. A figura é
   `grafico_dendrograma()`, a sexta função nova, aprovada pelo professor; `grafico_dispersao()` dá o
-  mapa da PCA com as cores dos grupos. A tela é `modules/mod_hca.R` (tipo e `analise_id` `hca`), e o
+  mapa da PCA com as cores dos grupos. A tela é `modules/mod_agrupamentos.R` (tipo e `analise_id` `hca`), e o
   molde, `templates/agrupamentos_clara/`, com `exportacao_hca_clara_chamada()`. Decisões em
   `TRILHA/docs/AGRUPAMENTOS.md`.
+- **K-means em ClaRa** (27/12/2026, ClaRa 0.38.0, Trilha 0.3.45): a mesma
+  `explorar_semelhancas()`, com `metodo = "kmeans"` (análise `"kmeans"`), sem função nova. Só
+  `padronizar` e `numero_grupos` vão escritos; `distancia` e `ligacao` são recusadas (o centro é uma
+  média, que só combina com a euclidiana). São 50 começos com semente fixa, e `resultado$comecos`
+  mostra o que um começo só daria. O número de grupos segue a regra do hierárquico; com 1, ninguém é
+  dividido. O cotovelo só ajuda a ler. Os grupos são numerados pela primeira componente.
+  `resultado$caminhos` compara com o Ward e com a outra escala. A figura principal é o mapa,
+  `grafico_dispersao()`, com o número de cada grupo no centro. A tela é a mesma
+  `modules/mod_agrupamentos.R`, com `metodo = "kmeans"` (tipo e `analise_id` `kmeans`), e o molde,
+  `templates/kmeans_clara/`, com a mesma `exportacao_hca_clara_chamada()`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

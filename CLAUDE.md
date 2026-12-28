@@ -59,7 +59,7 @@ ClaRa**: desde a Fase 3 (10/10/2026) não há mais a caixa "Escrever o código
 em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
 demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
 descreve (regressão linear simples com uma reta só, Mann-Whitney,
-Kruskal-Wallis, regressão linear múltipla, superfície de resposta, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
+Kruskal-Wallis, regressão linear múltipla, superfície de resposta, doses por polinômios ortogonais, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
 pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
 independência, uma proporção, aderência, duas proporções, McNemar, correlação, contagens,
 a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias, a PCA, o agrupamento hierárquico, o k-means, a PCoA, o NMDS e a PERMANOVA), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
@@ -473,6 +473,15 @@ exportado tem **um só QMD**, por decisão do professor:
   `"impreciso"`). A figura é a função nova `grafico_contornos()`, em branco onde não há dados. A tela é
   `modules/mod_superficie.R` (tipo e `analise_id` `superficie`), e o molde, `templates/superficie_clara/`,
   com `exportacao_superficie_clara_chamada()`. Decisões em `TRILHA/docs/SUPERFICIE_DE_RESPOSTA.md`.
+- **Doses (polinômios ortogonais) em ClaRa** (27/12/2026, ClaRa 0.43.0, Trilha 0.3.50): função própria,
+  `modelar_doses(resposta = , doses = , blocos = NULL, unidade = NULL, grau = 0 a 3)`, análise `"doses"`. O
+  efeito das doses se divide em linear, quadrático e cúbico, com o erro da ANOVA, e a falta de ajuste é
+  testada. O `grau` vai sempre escrito; `$sugestao` diz o que os testes indicam, e no automático da tela a
+  escolha fica em `grau_usado`. A dose de máxima ou de mínima só se relata com evidência da curva e intervalo
+  dentro da faixa (`resultado$conclusao`). Sem letras do Tukey. A figura é `grafico_dispersao()`. Níveis que são
+  tempos no mesmo animal são medidas repetidas. A tela é `modules/mod_doses.R` (tipo e `analise_id` `doses`),
+  e o molde, `templates/doses_clara/`, com `exportacao_doses_clara_chamada()`. Decisões em
+  `TRILHA/docs/POLINOMIOS_ORTOGONAIS.md`.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

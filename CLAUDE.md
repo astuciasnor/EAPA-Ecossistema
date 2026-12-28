@@ -490,6 +490,9 @@ exportado tem **um só QMD**, por decisão do professor:
   que análise cada delineamento indica, com o nome do menu; delineamento ou análise nova se acrescenta ali. A planilha
   de coleta tem de voltar pela importação sem ponto a corrigir (níveis sem hífen, datas e números com tipo). Decisões em
   `TRILHA/docs/PLANEJAR_E_LABORATORIO.md`.
+- **Planejar superfície de resposta** (28/12/2026, Trilha 0.3.55): só o fatorial 3 × 3 com repetições, dois fatores
+  numéricos, em `modules/planejamento_superficie.R` (tipo `superficie`). Na planilha os níveis são números. Composto
+  central e Box-Behnken não entram. Decisões em `TRILHA/docs/SUPERFICIE_DE_RESPOSTA.md`.
 - **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
   (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 

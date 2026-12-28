@@ -1,8 +1,8 @@
-# Planilha suja: treino de importar e preparar
+# Planilha desarrumada: treino de importar e preparar
 
 **Não apagar. Faz parte das aulas.** Criada na sessão 22 da Trilha (28/12/2026).
 
-`Coleta-suja.xlsx` e `Coleta-suja.csv` são a mesma planilha **fictícia** de medidas de peixes, com os erros que
+`Coleta-desarrumada.xlsx` e `Coleta-desarrumada.csv` são a mesma planilha **fictícia** de medidas de peixes, com os erros que
 aparecem nas planilhas de campo. O CSV usa ponto e vírgula e vírgula decimal, como o Excel brasileiro grava.
 
 ## Como usar
@@ -31,4 +31,4 @@ Linhas: 52 com o total, 51 sem ele, 48 sem as repetidas e 45 sem os peixes sem p
 ## Onde mais ela está
 
 Os testes automáticos da Trilha usam uma cópia, em `TRILHA/inst/app/tests/dados/`, que também não se apaga. As
-duas são geradas por `TRILHA/tools/gerar_planilha_suja.R`.
+duas são geradas por `TRILHA/tools/gerar_planilha_desarrumada.R`.

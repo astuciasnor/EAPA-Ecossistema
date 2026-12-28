@@ -33,7 +33,7 @@ do dado bruto ao relatório — e é avaliado por rubrica.
 
 ## Material de aula
 
-`material_de_aula/` guarda os arquivos que o professor entrega nas aulas, como a planilha suja para treinar a
+`material_de_aula/` guarda os arquivos que o professor entrega nas aulas, como a planilha desarrumada para treinar a
 importação na Trilha. Não apagar na arrumação das pastas.
 
 ## Dados em curadoria

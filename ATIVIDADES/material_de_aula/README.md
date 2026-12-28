@@ -5,4 +5,4 @@ aulas. Cada material tem a sua pasta, com uma ficha que diz o que é e como se u
 
 | Pasta | O que é | Aula |
 |---|---|---|
-| `planilha_suja/` | Planilha de campo fictícia, com erros de propósito, para treinar a importação e o preparo na Trilha | Importar e preparar dados |
+| `planilha-desarrumada-exercicio/` | Planilha de campo fictícia, com erros de propósito, para treinar a importação e o preparo na Trilha | Importar e preparar dados |

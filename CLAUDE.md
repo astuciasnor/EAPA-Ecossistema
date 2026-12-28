@@ -482,6 +482,10 @@ exportado tem **um só QMD**, por decisão do professor:
   resposta (`resultado_massa`; no empate, `resultado_massa_anova`). Registro de versão antiga: a Comunicação pede
   para executar de novo, sem converter. As funções `trilha_executar()` e `trilha_*()` ficam no pacote, porque
   projetos já exportados as chamam. Decisões em `TRILHA/docs/PROJETO_VARIAS_ANALISES.md`.
+- **Importação e preparo** (28/12/2026, Trilha 0.3.52): `trocar_conjunto()`, em `app.R`, é o único lugar que muda o
+  conjunto, e a tela avisa antes de apagar trabalho. `modules/importacao_conferencia.R` lê, sugere e lista o que
+  conferir, sem mudar valores; toda mensagem diz o que fazer e onde. No preparo, a tela roda o código que o projeto
+  escreve. Decisões em `TRILHA/docs/IMPORTAR_E_PREPARAR.md`.
 - **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
   (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 

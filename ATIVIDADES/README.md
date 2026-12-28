@@ -31,6 +31,11 @@ do dado bruto ao relatório — e é avaliado por rubrica.
    interpretação, comunicação, pensamento crítico), não só pelo "resultado certo".
 5. **Contexto de pesca e aquicultura** em todos os enunciados.
 
+## Material de aula
+
+`material_de_aula/` guarda os arquivos que o professor entrega nas aulas, como a planilha suja para treinar a
+importação na Trilha. Não apagar na arrumação das pastas.
+
 ## Dados em curadoria
 
 `provisorios/` preserva os downloads originais, metadados e verificações de

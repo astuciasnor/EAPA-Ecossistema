@@ -493,6 +493,9 @@ exportado tem **um só QMD**, por decisão do professor:
 - **Planejar superfície de resposta** (28/12/2026, Trilha 0.3.55): só o fatorial 3 × 3 com repetições, dois fatores
   numéricos, em `modules/planejamento_superficie.R` (tipo `superficie`). Na planilha os níveis são números. Composto
   central e Box-Behnken não entram. Decisões em `TRILHA/docs/SUPERFICIE_DE_RESPOSTA.md`.
+- **Planejar um acompanhamento no tempo** (28/12/2026, Trilha 0.3.56): o Monitoramento voltou
+  (`modules/mod_monitoramento.R`), para um ou poucos pontos em muitas ocasiões seguidas; várias unidades em poucas ocasiões é
+  longitudinal. A unidade é o ponto, e mais datas não são mais locais. Decisões em `TRILHA/docs/PLANEJAR_E_LABORATORIO.md`.
 - **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
   (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 
@@ -926,8 +929,8 @@ escopo enxuto da v1. Não prometer cobertura total antes da hora.
 - *Multivariada:* PCA, agrupamentos (HCA).
 - *Mapas:* coroplético, pontos/estações, bolhas.
 - *Probabilidades:* distribuição normal, binomial.
-- *Séries temporais:* saíram da Trilha na 0.3.28 junto com o planejamento
-  Monitoramento (código em `PROJETOS_FUTUROS/`).
+- *Séries temporais:* a análise antiga saiu da Trilha na 0.3.28 (código em
+  `PROJETOS_FUTUROS/`); o planejamento Monitoramento voltou na 0.3.56.
 - *Comunicação de Resultados* (casca).
 
 **Candidatos fáceis e frequentes (2–3 entram na v1):**

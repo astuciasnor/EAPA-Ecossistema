@@ -55,14 +55,11 @@ Na Trilha, a ANOVA de um fator (nos três métodos da tela: clássica com Tukey,
 Welch com Games-Howell e automático, que sai escrito como
 `variancias_iguais = TRUE` ou `FALSE` conforme o Levene da tela; a ClaRa
 nunca escolhe o teste sozinha) e o teste t de duas amostras saem **sempre em
-ClaRa**: desde a Fase 3 (10/10/2026) não há mais a caixa "Escrever o código
-em ClaRa (experimental)" nem os moldes antigos dessas duas análises. As
-demais análises ainda saem pelos moldes antigos, menos as que a lista abaixo
-descreve (regressão linear simples com uma reta só, Mann-Whitney,
-Kruskal-Wallis, regressão linear múltipla, superfície de resposta, doses por polinômios ortogonais, DBC, DQL, fatorial, parcelas subdivididas, ANCOVA, teste t de uma amostra e
-pareado, Wilcoxon pareado, Friedman, medidas repetidas, ANOVA com subamostras, regressão logística binária, qui-quadrado de
-independência, uma proporção, aderência, duas proporções, McNemar, correlação, contagens,
-a descritiva com frequências, a potência, o Von Bertalanffy, as variâncias, a PCA, o agrupamento hierárquico, o k-means, a PCoA, o NMDS e a PERMANOVA), que também saem em ClaRa. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
+ClaRa**, e o mesmo vale para todas as análises do menu, uma por uma na lista
+abaixo. Desde a sessão 21 (28/12/2026, Trilha 0.3.51) os moldes antigos não
+existem mais, e o projeto com várias análises também sai em ClaRa. O gráfico de
+linhas e os retratos da exploração, que não têm função na ClaRa, saem em R comum
+(`modules/exportacao_r_comum.R`). Só os mapas não vão ao Projeto R. A **ClaRa** (`ClaRa/`, repositório próprio) é um dialeto
 amigável de R: funções em português, uma por pergunta da pesquisa
 (`comparar_medias()`, `grafico_medias()`, `escrever_resultados()`), com o R
 comum visível sob demanda (`mostrar_codigo = TRUE`). Nessa rota, o projeto
@@ -129,8 +126,6 @@ exportado tem **um só QMD**, por decisão do professor:
   `resultado$modelo` é sempre o de uma reta por grupo. A tela é a da regressão linear,
   com a caixa "Ajustar uma reta por grupo" (desmarcada, o grupo só colore os pontos), e
   o molde, `templates/retas_clara/`, com a mesma `exportacao_regressao_clara_chamada()`.
-  Em `templates/regressao_linear/` restam o `analise.R` do projeto com várias análises
-  e os arquivos de apoio que outros moldes copiam.
 - **Mann-Whitney em ClaRa** (10/10/2026, ClaRa 0.13.0): a tela do
   Mann-Whitney (agora com seletor de base, "Executar análise" e "Adicionar
   ao Projeto R") e o molde `TRILHA/inst/app/templates/medianas_clara/` usam
@@ -218,9 +213,7 @@ exportado tem **um só QMD**, por decisão do professor:
   resposta ou das diferenças), e `grafico_medias()` desenha as duas (a
   referência tracejada; as linhas de cada indivíduo). As três formas da
   tela do teste t rodam a ClaRa. O molde `templates/teste_t_sem_grupos_clara/`
-  usa `exportacao_t_sem_grupos_clara_chamada()`; os moldes antigos
-  `teste_t_uma_amostra/` e `teste_t_pareado/` ficam só para
-  `codigo_clara = FALSE`.
+  usa `exportacao_t_sem_grupos_clara_chamada()`.
 - **Wilcoxon pareado em ClaRa** (15/12/2026, ClaRa 0.21.0, Trilha
   0.3.22): o mesmo desenho, em `comparar_medianas(antes = , depois = )`
   (`rotulo_antes`, `rotulo_depois`). A diferença é **depois menos antes**
@@ -273,8 +266,7 @@ exportado tem **um só QMD**, por decisão do professor:
   vira a planilha do projeto (`exportacao_tabela_digitada()`). O molde é
   `templates/proporcoes_clara/`, com `exportacao_proporcoes_clara_chamada()`,
   e o carimbo conta cada categoria por grupo. O `mod_nonparametric.R` ficou
-  só com as medianas. O projeto com várias análises ainda usa
-  `trilha_qui_quadrado()`. A fila das próximas análises está em
+  só com as medianas. A fila das próximas análises está em
   `TRILHA/docs/PLANO_V1.md`.
 - **Uma proporção e aderência em ClaRa** (24/12/2026, ClaRa 0.24.0, Trilha
   0.3.29): a mesma `comparar_proporcoes()`, sem grupos, com `referencia = `. Um
@@ -482,6 +474,16 @@ exportado tem **um só QMD**, por decisão do professor:
   tempos no mesmo animal são medidas repetidas. A tela é `modules/mod_doses.R` (tipo e `analise_id` `doses`),
   e o molde, `templates/doses_clara/`, com `exportacao_doses_clara_chamada()`. Decisões em
   `TRILHA/docs/POLINOMIOS_ORTOGONAIS.md`.
+- **Projeto R com várias análises** (28/12/2026, Trilha 0.3.51): um `R/analise.R`, com as seções 1 a 3 para
+  todas (ambiente, planilha, bases) e uma seção por análise, e um `relatorio.qmd`, com um subtítulo por análise. O
+  montador é `modules/exportacao_varias.R`: gera cada análise pela rota dela e junta as seções, sem um segundo
+  jogo de moldes. Ao mudar uma rota, não é preciso mudar o montador, mas os casos de
+  `tests/casos_varias_analises.R` têm de passar. Cada base nasce uma vez, com carimbo; os objetos levam o nome da
+  resposta (`resultado_massa`; no empate, `resultado_massa_anova`). Registro de versão antiga: a Comunicação pede
+  para executar de novo, sem converter. As funções `trilha_executar()` e `trilha_*()` ficam no pacote, porque
+  projetos já exportados as chamam. Decisões em `TRILHA/docs/PROJETO_VARIAS_ANALISES.md`.
+- **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
+  (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 
 Isso é uma divergência deliberada da convenção de dois QMDs acima, válida só
 para a rota ClaRa; não "corrigir" de volta. Se uma análise pedir mais

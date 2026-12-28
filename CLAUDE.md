@@ -496,6 +496,14 @@ exportado tem **um só QMD**, por decisão do professor:
 - **Planejar um acompanhamento no tempo** (28/12/2026, Trilha 0.3.56): o Monitoramento voltou
   (`modules/mod_monitoramento.R`), para um ou poucos pontos em muitas ocasiões seguidas; várias unidades em poucas ocasiões é
   longitudinal. A unidade é o ponto, e mais datas não são mais locais. Decisões em `TRILHA/docs/PLANEJAR_E_LABORATORIO.md`.
+- **Tendência no tempo em ClaRa** (28/12/2026, ClaRa 0.44.0, Trilha 0.3.57): função própria, `modelar_tendencia(resposta = ,
+  data = , pontos = NULL, mudanca = "unidade" | "porcentagem")`, análise `"tendencia"`. Uma pergunta só: descontado o mês do
+  ano, a resposta aumenta ou diminui, e quanto por ano? É `nlme::gls()` com autocorrelação entre coletas vizinhas e graus de
+  liberdade corrigidos por ela. A conta é por mês; mês sem dado não é preenchido; menos de dois anos não roda. Com vários pontos,
+  a pergunta é sobre a média deles. `resultado$caminhos` mostra o que daria ignorar a autocorrelação, na tela e no roteiro, nunca
+  no Word. Sem previsão nem ARIMA. A figura é `grafico_dispersao()`. A tela é `modules/mod_tendencia.R` (tipo e `analise_id`
+  `tendencia`), e o molde, `templates/tendencia_clara/`, com `exportacao_tendencia_clara_chamada()`. Decisões em
+  `TRILHA/docs/TENDENCIA_NO_TEMPO.md`.
 - **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
   (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 
@@ -930,7 +938,8 @@ escopo enxuto da v1. Não prometer cobertura total antes da hora.
 - *Mapas:* coroplético, pontos/estações, bolhas.
 - *Probabilidades:* distribuição normal, binomial.
 - *Séries temporais:* a análise antiga saiu da Trilha na 0.3.28 (código em
-  `PROJETOS_FUTUROS/`); o planejamento Monitoramento voltou na 0.3.56.
+  `PROJETOS_FUTUROS/`); o planejamento Monitoramento voltou na 0.3.56, e a análise
+  Tendência no tempo entrou na 0.3.57.
 - *Comunicação de Resultados* (casca).
 
 **Candidatos fáceis e frequentes (2–3 entram na v1):**

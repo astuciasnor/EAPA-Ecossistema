@@ -486,6 +486,10 @@ exportado tem **um só QMD**, por decisão do professor:
   conjunto, e a tela avisa antes de apagar trabalho. `modules/importacao_conferencia.R` lê, sugere e lista o que
   conferir, sem mudar valores; toda mensagem diz o que fazer e onde. No preparo, a tela roda o código que o projeto
   escreve. Decisões em `TRILHA/docs/IMPORTAR_E_PREPARAR.md`.
+- **Planejamentos e Laboratório** (28/12/2026, Trilha 0.3.53): `modules/planejamento_analises.R` é o único lugar que diz
+  que análise cada delineamento indica, com o nome do menu; delineamento ou análise nova se acrescenta ali. A planilha
+  de coleta tem de voltar pela importação sem ponto a corrigir (níveis sem hífen, datas e números com tipo). Decisões em
+  `TRILHA/docs/PLANEJAR_E_LABORATORIO.md`.
 - **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
   (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 

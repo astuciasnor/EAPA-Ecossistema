@@ -480,8 +480,7 @@ exportado tem **um só QMD**, por decisão do professor:
   jogo de moldes. Ao mudar uma rota, não é preciso mudar o montador, mas os casos de
   `tests/casos_varias_analises.R` têm de passar. Cada base nasce uma vez, com carimbo; os objetos levam o nome da
   resposta (`resultado_massa`; no empate, `resultado_massa_anova`). Registro de versão antiga: a Comunicação pede
-  para executar de novo, sem converter. As funções `trilha_executar()` e `trilha_*()` ficam no pacote, porque
-  projetos já exportados as chamam. Decisões em `TRILHA/docs/PROJETO_VARIAS_ANALISES.md`.
+  para executar de novo, sem converter. Decisões em `TRILHA/docs/PROJETO_VARIAS_ANALISES.md`.
 - **Importação e preparo** (28/12/2026, Trilha 0.3.52): `trocar_conjunto()`, em `app.R`, é o único lugar que muda o
   conjunto, e a tela avisa antes de apagar trabalho. `modules/importacao_conferencia.R` lê, sugere e lista o que
   conferir, sem mudar valores; toda mensagem diz o que fazer e onde. No preparo, a tela roda o código que o projeto
@@ -504,6 +503,12 @@ exportado tem **um só QMD**, por decisão do professor:
   no Word. Sem previsão nem ARIMA. A figura é `grafico_dispersao()`. A tela é `modules/mod_tendencia.R` (tipo e `analise_id`
   `tendencia`), e o molde, `templates/tendencia_clara/`, com `exportacao_tendencia_clara_chamada()`. Decisões em
   `TRILHA/docs/TENDENCIA_NO_TEMPO.md`.
+- **O que o aluno lê** (28/12/2026, Trilha 0.3.58): as três colunas das telas de análise são `colunas_analise()`, que se
+  empilham com 900 px ou menos de tela; tela nova não escreve larguras próprias. Rótulos, abas e o cartão do Projeto R
+  (`escolha_card_projeto()`) são iguais em todas. A Ajuda e o Sobre estão em `modules/mod_ajuda.R`, e caminho de menu se
+  escreve `[[Menu > Tela]]`. `test_nomes_e_menus.R` falha se o nome CatalyseR voltar a uma tela ou se a Ajuda citar uma tela
+  que não existe. `trilha_executar()` e o motor antigo saíram do pacote: estão em `tests/apoio_contas_r_comum.R`, só para
+  conferir a ClaRa. As propostas de nome e de lugar no menu esperam o professor, em `TRILHA/docs/PLANO_V1.md`.
 - **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
   (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 

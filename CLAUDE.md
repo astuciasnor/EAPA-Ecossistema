@@ -13,7 +13,7 @@ neste arquivo valem como o nome antigo da mesma ferramenta.
 
 | Pasta local | GitHub | Pacote | Situação |
 |---|---|---|---|
-| `TRILHA/` | `cluberufpa/trilha` (público) | `trilha` (0.2.x) | ativa: é aqui que se trabalha, e é daqui que os alunos instalam |
+| `TRILHA/` | `cluberufpa/trilha` (público) | `trilha` (1.0.x) | ativa: é aqui que se trabalha, e é daqui que os alunos instalam |
 | `CATALYSER/` | `astuciasnor/catalyser` (arquivado) | `catalyser` 0.1.34 | **encerrada**: não recebe mais mudanças |
 
 - Mudança nova nasce na `TRILHA/` (branch `main`) e vai para `cluberufpa/trilha`.
@@ -519,6 +519,8 @@ exportado tem **um só QMD**, por decisão do professor:
   vira uma linha, `factor(levels = )`, na receita, e o exportador não escreve outra. Com dois grupos, a diferença é a primeira categoria menos
   a segunda. Etapa que desfaz a ordem deixa aviso na receita (`avisos`, em `replay_pipeline()`). Duas tabelas na mesma aba: uma derivada para
   cada. Tela ou figura nova usa `trat_niveis()`, e nunca `sort(unique())`, para listar categorias.
+- **A V1 está marcada** (29/12/2026): Trilha 1.0.0 e ClaRa 0.46.0, com as marcas `v1.0.0` e `v0.46.0`. Nomes de funções, de argumentos e de
+  telas não mudam durante a V1. Conserto de erro sai como 1.0.1; coisa nova, na 1.1. O `NEWS.md` das duas é escrito para o aluno.
 - **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
   (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 

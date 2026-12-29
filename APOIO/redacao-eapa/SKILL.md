@@ -9,7 +9,7 @@ Guia para redigir o livro **Estatística Aplicada à Pesca e Aquicultura com R**
 Objetivo: rigor técnico com linguagem **natural, envolvente e conversacional**
 em PT-BR. Modelo de tom: `capitulos/capitulo01/intro.qmd`. Modelo de capítulo de
 análise: `capitulos/capitulo09/anova_estudos_observacionais_experimentais.qmd`,
-pela estrutura (o código dele ainda é o antigo até a sessão Livro 10). A ordem do
+pela estrutura (o código dele ainda é o antigo até a sessão do Cap. 10). A ordem do
 trabalho está em `eapa/PLANO_LIVRO.md`.
 
 ## Quando usar

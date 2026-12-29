@@ -515,6 +515,10 @@ exportado tem **um só QMD**, por decisão do professor:
   nomes novos, só com a primeira letra maiúscula. A planilha corrigida, com as mesmas colunas, pode manter o preparo
   (`corrigir_conjunto()`, em `app.R`); outro conjunto continua a passar por `trocar_conjunto()`. Título ao registrar sai do rótulo
   (`exportacao_clara_rotulo()` e `exportacao_clara_rotulo_de()`). Decisões em `TRILHA/docs/PLANO_V1.md`.
+- **Escolher colunas e ordenar categorias** (29/12/2026, Trilha 0.3.61): as duas são a etapa `organizar` (`selecionar` e `ordens`). A ordem
+  vira uma linha, `factor(levels = )`, na receita, e o exportador não escreve outra. Com dois grupos, a diferença é a primeira categoria menos
+  a segunda. Etapa que desfaz a ordem deixa aviso na receita (`avisos`, em `replay_pipeline()`). Duas tabelas na mesma aba: uma derivada para
+  cada. Tela ou figura nova usa `trat_niveis()`, e nunca `sort(unique())`, para listar categorias.
 - **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
   (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 

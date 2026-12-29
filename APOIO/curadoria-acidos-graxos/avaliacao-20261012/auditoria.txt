@@ -1,0 +1,70 @@
+HAPPEL all {'shape': (236, 38), 'missing': {'Fish/Vial': 21, 'Aquarium': 51, 'Diet Abbv.': 30, 'Standard Length (mm)': 21, 'Total Length (mm)': 21}, 'duplicates': 0}
+HAPPEL sites {('Diet', 'Diet'): 21, ('Michigan', 0): 30, ('Michigan', 4): 63, ('Michigan', 8): 62, ('Michigan', 12): 60}
+HAPPEL labels {'Site': ['Diet', 'Michigan'], 'Week': ['Diet', 12, 0, 8, 4], 'Diet': ['Shrimp', 'Shrimp:Daphnia', 'Bloodworm:Shrimp:Daphnia', 'Bloodworm:Shrimp', 'Daphnia', 'Bloodworm', 'Bloodworm:Daphnia', 'Initial'], 'Aquarium': [nan, 22.0, 33.0, 39.0, 23.0, 34.0, 35.0, 24.0, 27.0, 37.0, 25.0, 40.0, 41.0, 26.0, 30.0, 31.0, 28.0, 36.0, 42.0, 29.0, 32.0, 38.0]}
+HAPPEL fish {'shape': (215, 38), 'missing': {'Aquarium': 30, 'Diet Abbv.': 30}, 'duplicates': 0}
+HAPPEL fa {'shape': (215, 27), 'missing': 0, 'negative': 0, 'zeros': 66, 'constants': [], 'duplicates': 0, 'min': 0.0, 'max': 32.53160471533222}
+HAPPEL dietweek {('B', 4): 9, ('B', 8): 9, ('B', 12): 9, ('B:D', 4): 9, ('B:D', 8): 9, ('B:D', 12): 9, ('B:S', 4): 9, ('B:S', 8): 8, ('B:S', 12): 9, ('B:S:D', 4): 9, ('B:S:D', 8): 9, ('B:S:D', 12): 9, ('D', 4): 9, ('D', 8): 9, ('D', 12): 6, ('S', 4): 9, ('S', 8): 9, ('S', 12): 9, ('S:D', 4): 9, ('S:D', 8): 9, ('S:D', 12): 9}
+HAPPEL tanks {('B', 4): 3, ('B', 8): 3, ('B', 12): 3, ('B:D', 4): 3, ('B:D', 8): 3, ('B:D', 12): 3, ('B:S', 4): 3, ('B:S', 8): 3, ('B:S', 12): 3, ('B:S:D', 4): 3, ('B:S:D', 8): 3, ('B:S:D', 12): 3, ('D', 4): 3, ('D', 8): 3, ('D', 12): 3, ('S', 4): 3, ('S', 8): 3, ('S', 12): 3, ('S:D', 4): 3, ('S:D', 8): 3, ('S:D', 12): 3}
+HAPPEL tankweek {('B', 28.0, 4): 3, ('B', 28.0, 8): 3, ('B', 28.0, 12): 3, ('B', 36.0, 4): 3, ('B', 36.0, 8): 3, ('B', 36.0, 12): 3, ('B', 42.0, 4): 3, ('B', 42.0, 8): 3, ('B', 42.0, 12): 3, ('B:D', 29.0, 4): 3, ('B:D', 29.0, 8): 3, ('B:D', 29.0, 12): 3, ('B:D', 32.0, 4): 3, ('B:D', 32.0, 8): 3, ('B:D', 32.0, 12): 3, ('B:D', 38.0, 4): 3, ('B:D', 38.0, 8): 3, ('B:D', 38.0, 12): 3, ('B:S', 25.0, 4): 3, ('B:S', 25.0, 8): 2, ('B:S', 25.0, 12): 3, ('B:S', 40.0, 4): 3, ('B:S', 40.0, 8): 3, ('B:S', 40.0, 12): 3, ('B:S', 41.0, 4): 3, ('B:S', 41.0, 8): 3, ('B:S', 41.0, 12): 3, ('B:S:D', 24.0, 4): 3, ('B:S:D', 24.0, 8): 3, ('B:S:D', 24.0, 12): 3, ('B:S:D', 27.0, 4): 3, ('B:S:D', 27.0, 8): 3, ('B:S:D', 27.0, 12): 3, ('B:S:D', 37.0, 4): 3, ('B:S:D', 37.0, 8): 3, ('B:S:D', 37.0, 12): 3, ('D', 26.0, 4): 3, ('D', 26.0, 8): 3, ('D', 26.0, 12): 2, ('D', 30.0, 4): 3, ('D', 30.0, 8): 3, ('D', 30.0, 12): 1, ('D', 31.0, 4): 3, ('D', 31.0, 8): 3, ('D', 31.0, 12): 3, ('S', 22.0, 4): 3, ('S', 22.0, 8): 3, ('S', 22.0, 12): 3, ('S', 33.0, 4): 1, ('S', 33.0, 8): 1, ('S', 33.0, 12): 2, ('S', 39.0, 4): 5, ('S', 39.0, 8): 5, ('S', 39.0, 12): 4, ('S:D', 23.0, 4): 3, ('S:D', 23.0, 8): 3, ('S:D', 23.0, 12): 3, ('S:D', 34.0, 4): 3, ('S:D', 34.0, 8): 3, ('S:D', 34.0, 12): 2, ('S:D', 35.0, 4): 3, ('S:D', 35.0, 8): 3, ('S:D', 35.0, 12): 4}
+HAPPEL ids duplicates 0
+HAPPEL closure {'min': np.float64(99.9999999999999), 'max': np.float64(100.00000000000011), 'maxdev': np.float64(1.1368683772161603e-13)}
+HAPPEL mg {'shape': (236, 40), 'missing': {'Fish/Vial': 21, 'Aquarium': 51, 'Standard Length (mm)': 21, 'Total Length (mm)': 21}, 'duplicates': 0}
+HAPPEL matching True
+HAPPEL mgpercent 2.1316282072803006e-14
+HAPPEL masschecks {'lipid_pct_max_error': 4.440892098500626e-16, 'lipid_over100': 0}
+SURVIVAL 1 (None, None, 'Week 2', 'Week 4', None, 'Week 6', 'Week 8', None, 'Week 10 ', 'Week 12', None)
+SURVIVAL 2 ('TANK', 'DIET', '# of fish counted', '# of fish counted', 'sampled', '# of fish counted', '# of fish counted', 'sampled', '# of fish counted', '# of fish counted', 'Sampled')
+SURVIVAL 3 (28, 'B', 65, 58, 3, 46, 44, 3, 35, 24, 3)
+SURVIVAL 4 (36, 'B', 64, 57, 3, 51, 40, 3, 39, 23, 3)
+SURVIVAL 5 (42, 'B', 63, 58, 3, 42, 40, 3, 36, 23, 3)
+SURVIVAL 6 (29, 'B:D', 61, 55, 3, 32, 18, 3, 12, 7, 3)
+SURVIVAL 7 (32, 'B:D', 62, 58, 3, 44, 29, 3, 18, 9, 3)
+SURVIVAL 8 (38, 'B:D', 62, 56, 3, 35, 18, 3, 15, 9, 3)
+SURVIVAL 9 (25, 'B:S', 63, 57, 3, 42, 38, 2, 35, 31, 3)
+SURVIVAL 10 (40, 'B:S', 60, 54, 3, 42, 39, 3, 34, 31, 3)
+SURVIVAL 11 (41, 'B:S', 63, 49, 3, 48, 43, 3, 38, 30, 3)
+SURVIVAL 12 (24, 'B:S:D', 64, 56, 3, 39, 24, 3, 14, 13, 3)
+SURVIVAL 13 (27, 'B:S:D', 62, 59, 3, 34, 20, 3, 15, 9, 3)
+SURVIVAL 14 (37, 'B:S:D', 63, 58, 3, 45, 25, 3, 21, 16, 3)
+SURVIVAL 15 (26, 'D', 65, 46, 3, 25, 6, 3, 2, 2, 2)
+SURVIVAL 16 (30, 'D', 58, 44, 3, 31, 8, 3, 1, 1, 1)
+SURVIVAL 17 (31, 'D', 54, 37, 3, 27, 9, 3, 5, 3, 3)
+SURVIVAL 18 (22, 'S', 64, 60, 3, 49, 21, 3, 10, 7, 3)
+SURVIVAL 19 (33, 'S', 65, 16, 1, 12, 4, 1, 3, 2, 2)
+SURVIVAL 20 (39, 'S', 64, 60, 5, 49, 26, 5, 16, 14, 4)
+SURVIVAL 21 (23, 'S:D', 62, 56, 3, 36, 18, 3, 10, 5, 3)
+SURVIVAL 22 (34, 'S:D', 63, 50, 3, 18, 9, 3, 4, 2, 2)
+SURVIVAL 23 (35, 'S:D', 62, 53, 3, 22, 10, 3, 6, 4, 4)
+SURVIVAL 24 ('TANK', 'DIET', None, 'Survival to Wk 4', None, None, 'Survival to Wk 8', None, None, 'Survival to Wk 12', None)
+SURVIVAL 25 (28, 'B', None, 0.8923076923076924, None, None, 0.7096774193548387, None, None, 0.4067796610169492, None)
+SURVIVAL 26 (36, 'B', None, 0.8769230769230769, None, None, 0.6451612903225806, None, None, 0.3898305084745763, None)
+SURVIVAL 27 (42, 'B', None, 0.8923076923076924, None, None, 0.6451612903225806, None, None, 0.3898305084745763, None)
+SURVIVAL 28 (29, 'B:D', None, 0.8461538461538461, None, None, 0.2903225806451613, None, None, 0.11864406779661017, None)
+SURVIVAL 29 (32, 'B:D', None, 0.8923076923076924, None, None, 0.46774193548387094, None, None, 0.15254237288135594, None)
+SURVIVAL 30 (38, 'B:D', None, 0.8615384615384616, None, None, 0.2903225806451613, None, None, 0.15254237288135594, None)
+SURVIVAL 31 (25, 'B:S', None, 0.8769230769230769, None, None, 0.6129032258064516, None, None, 0.5166666666666667, None)
+SURVIVAL 32 (40, 'B:S', None, 0.8307692307692308, None, None, 0.6290322580645161, None, None, 0.5254237288135594, None)
+SURVIVAL 33 (41, 'B:S', None, 0.7538461538461538, None, None, 0.6935483870967742, None, None, 0.5084745762711864, None)
+SURVIVAL 34 (24, 'B:S:D', None, 0.8615384615384616, None, None, 0.3870967741935484, None, None, 0.22033898305084745, None)
+SURVIVAL 35 (27, 'B:S:D', None, 0.9076923076923077, None, None, 0.3225806451612903, None, None, 0.15254237288135594, None)
+SURVIVAL 36 (37, 'B:S:D', None, 0.8923076923076924, None, None, 0.4032258064516129, None, None, 0.2711864406779661, None)
+SURVIVAL 37 (26, 'D', None, 0.7076923076923077, None, None, 0.0967741935483871, None, None, 0.03389830508474576, None)
+SURVIVAL 38 (30, 'D', None, 0.676923076923077, None, None, 0.12903225806451613, None, None, 0.01694915254237288, None)
+SURVIVAL 39 (31, 'D', None, 0.5692307692307692, None, None, 0.14516129032258066, None, None, 0.05084745762711865, None)
+SURVIVAL 40 (22, 'S', None, 0.9230769230769231, None, None, 0.3387096774193548, None, None, 0.11864406779661017, None)
+SURVIVAL 41 (33, 'S', None, 0.24615384615384617, None, None, 0.0625, None, None, 0.031746031746031744, None)
+SURVIVAL 42 (39, 'S', None, 0.9230769230769231, None, None, 0.43333333333333335, None, None, 0.2545454545454545, None)
+SURVIVAL 43 (23, 'S:D', None, 0.8615384615384616, None, None, 0.2903225806451613, None, None, 0.0847457627118644, None)
+SURVIVAL 44 (34, 'S:D', None, 0.7692307692307693, None, None, 0.14516129032258066, None, None, 0.03389830508474576, None)
+SURVIVAL 45 (35, 'S:D', None, 0.8153846153846154, None, None, 0.16129032258064516, None, None, 0.06779661016949153, None)
+HARDISON all {'shape': (54, 53), 'missing': {'fhmax_20': 27, 'fhmax_12': 32}, 'duplicates': 0}
+HARDISON fa {'shape': (54, 33), 'missing': 0, 'negative': 0, 'zeros': 33, 'constants': [], 'duplicates': 0, 'min': 0.0, 'max': 19679.8}
+HARDISON groups {('Carn', 0, 12): 9, ('Carn', 14, 20): 9, ('Herb', 0, 12): 9, ('Herb', 14, 20): 9, ('Omni', 0, 12): 9, ('Omni', 14, 20): 9}
+HARDISON ids {'unique': 54, 'max': np.int64(54)}
+HARDISON sumdiff {'count': 54.0, 'mean': -0.012962962962504846, 'std': 0.16602602239479392, 'min': -0.4000000000014552, '25%': -0.10000000000127329, '50%': 0.0, '75%': 0.09999999999854481, 'max': 0.40000000000873115}
+HARDISON standard23 {'count': 54.0, 'mean': 1.5722222222222224, 'std': 1.0156170476224706, 'min': 0.1, '25%': 0.7, '50%': 1.35, '75%': 2.3, 'max': 3.8}
+HARDISON physiology match {'uniques': 54, 'none': 0, 'ambiguous': 0}
+ARYANI Table 4. Raw data for the fatty acid composition of three groups of catfish .xlsx {'numeric': {'shape': (9, 20), 'missing': 0, 'negative': 0, 'zeros': 0, 'constants': [], 'duplicates': 0, 'min': 0.05, 'max': 36.85}, 'groups': {'Group A': 3, 'Group B': 3, 'Group C': 3}, 'closure': [79.63, 80.28, 78.96, 87.29, 88.24, 86.67999999999999, 81.22, 81.60000000000001, 81.09], 'headers': ('C11_0', 'C13_0', 'C16_0', 'C21_0', 'C22_0', 'C14:1', 'C15_1', 'C16-1', 'C17_1', 'C18:1n9c', 'C20_1', 'C24_1', 'C18_1n9t', 'C18_2n9t', 'C18_2n6c', '20_4n6', 'C18_3n6', 'C20_3n3', '20_5n3', '22_6n3')}
+ARYANI group CV pct {2: {'Group A': 1.78, 'Group B': 1.03, 'Group C': 6.54}, 3: {'Group A': 0.91, 'Group B': 0.52, 'Group C': 0.98}, 4: {'Group A': 0.86, 'Group B': 1.5, 'Group C': 0.4}, 5: {'Group A': 4.28, 'Group B': 5.73, 'Group C': 24.12}, 6: {'Group A': 1.79, 'Group B': 0.99, 'Group C': 6.25}, 7: {'Group A': 6.25, 'Group B': 6.55, 'Group C': 5.26}, 8: {'Group A': 0.43, 'Group B': 0.62, 'Group C': 1.29}, 9: {'Group A': 4.35, 'Group B': 5.88, 'Group C': 4.03}, 10: {'Group A': 1.52, 'Group B': 2.24, 'Group C': 1.19}, 11: {'Group A': 0.31, 'Group B': 0.58, 'Group C': 0.22}, 12: {'Group A': 2.7, 'Group B': 13.62, 'Group C': 16.67}, 13: {'Group A': 5.56, 'Group B': 8.33, 'Group C': 7.51}, 14: {'Group A': 4.29, 'Group B': 1.49, 'Group C': 0.36}, 15: {'Group A': 3.05, 'Group B': 0.42, 'Group C': 0.65}, 16: {'Group A': 6.93, 'Group B': 24.12, 'Group C': 6.93}, 17: {'Group A': 3.23, 'Group B': 1.92, 'Group C': 2.27}, 18: {'Group A': 5.44, 'Group B': 4.19, 'Group C': 2.38}, 19: {'Group A': 13.73, 'Group B': 16.67, 'Group C': 11.43}, 20: {'Group A': 5.59, 'Group B': 3.77, 'Group C': 8.33}, 21: {'Group A': 5.09, 'Group B': 6.25, 'Group C': 4.22}}
+ARYANI Table 5. Raw data fatty acid composition of Pangasius catfish oil with different heating temperatures.xlsx {'numeric': {'shape': (12, 18), 'missing': 0, 'negative': 0, 'zeros': 0, 'constants': [], 'duplicates': 0, 'min': 0.07, 'max': 36.26}, 'groups': {'T_45 oC': 3, 'T-60 oC': 3, 'T_75 oC': 3, 'T_90 oC': 3}, 'closure': [82.93000000000002, 83.19000000000001, 82.74999999999999, 83.20999999999998, 83.32, 83.04999999999998, 80.60000000000001, 80.76999999999998, 80.68, 79.22999999999999, 78.86999999999998, 78.73000000000002], 'headers': ('C11_0', 'C13_0', 'C16_0', 'C21_0', 'C22_0', 'C15_1', 'C17_1', 'C20_1', 'C24_1', 'C18:1n9c', 'C18_1n9t', 'C18_2n9t', 'C18_2n6c', '20:4n6', 'C18:3n6', 'C20_3n3', '20:5n3', 'C22:6n3')}
+ARYANI group CV pct {2: {'T-60 oC': 2.73, 'T_45 oC': 1.88, 'T_75 oC': 1.32, 'T_90 oC': 0.82}, 3: {'T-60 oC': 0.7, 'T_45 oC': 0.49, 'T_75 oC': 0.59, 'T_90 oC': 0.35}, 4: {'T-60 oC': 0.68, 'T_45 oC': 0.61, 'T_75 oC': 2.91, 'T_90 oC': 1.23}, 5: {'T-60 oC': 4.26, 'T_45 oC': 5.91, 'T_75 oC': 2.98, 'T_90 oC': 3.63}, 6: {'T-60 oC': 1.64, 'T_45 oC': 1.79, 'T_75 oC': 1.07, 'T_90 oC': 0.76}, 7: {'T-60 oC': 0.24, 'T_45 oC': 0.36, 'T_75 oC': 0.07, 'T_90 oC': 0.25}, 8: {'T-60 oC': 0.83, 'T_45 oC': 1.28, 'T_75 oC': 0.76, 'T_90 oC': 0.5}, 9: {'T-60 oC': 2.17, 'T_45 oC': 1.26, 'T_75 oC': 2.13, 'T_90 oC': 2.22}, 10: {'T-60 oC': 2.37, 'T_45 oC': 2.44, 'T_75 oC': 4.0, 'T_90 oC': 5.95}, 11: {'T-60 oC': 0.13, 'T_45 oC': 0.06, 'T_75 oC': 0.07, 'T_90 oC': 0.15}, 12: {'T-60 oC': 0.2, 'T_45 oC': 0.07, 'T_75 oC': 0.16, 'T_90 oC': 1.27}, 13: {'T-60 oC': 0.13, 'T_45 oC': 0.27, 'T_75 oC': 0.15, 'T_90 oC': 0.19}, 14: {'T-60 oC': 6.93, 'T_45 oC': 12.5, 'T_75 oC': 6.93, 'T_90 oC': 11.11}, 15: {'T-60 oC': 2.0, 'T_45 oC': 1.89, 'T_75 oC': 3.42, 'T_90 oC': 2.44}, 16: {'T-60 oC': 0.7, 'T_45 oC': 1.18, 'T_75 oC': 1.19, 'T_90 oC': 1.2}, 17: {'T-60 oC': 3.13, 'T_45 oC': 3.33, 'T_75 oC': 3.7, 'T_90 oC': 2.04}, 18: {'T-60 oC': 4.56, 'T_45 oC': 3.77, 'T_75 oC': 10.83, 'T_90 oC': 7.53}, 19: {'T-60 oC': 4.22, 'T_45 oC': 6.25, 'T_75 oC': 14.43, 'T_90 oC': 10.0}}

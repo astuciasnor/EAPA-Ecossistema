@@ -190,7 +190,7 @@ exportado tem **um só QMD**, por decisão do professor:
   registro dos moldes, `molde_clara()`. Rota nova = parâmetros, chamada,
   figura, textos e marcadores; o resto já existe.
 - **ANCOVA em ClaRa** (14/12/2026, ClaRa 0.19.0, Trilha 0.3.19): a
-  ANCOVA sai pela própria `comparar_medias()`, com `covariavel = ` e
+  ANCOVA sai por `comparar_medias_ajustadas()` (função própria desde a ClaRa 0.45.0), com `covariavel = ` e
   `rotulo_covariavel = ` (`resultado$nomes$analise` vale `"ancova"`,
   classe `clara_ancova`): `lm(resposta ~ covariável + grupos)`, tabela Tipo
   II (`car::Anova`), inclinação comum com IC, médias ajustadas na média da
@@ -331,14 +331,14 @@ exportado tem **um só QMD**, por decisão do professor:
   da curva), e o molde, `templates/curva_clara/`, com
   `exportacao_curva_clara_chamada()`. Curva nova é uma entrada em cada lista:
   `R/clara_curvas.R`, `curva_telas` e `exportacao_curva_clara_tipos`, mais o
-  painel no `app.R` (`curva_painel()`). "Descobrindo o Modelo"
+  painel no `app.R` (`curva_painel()`). "Comparar curvas"
   (`mod_model_discovery.R`) ordena a reta e as curvas pelo AICc na unidade da
   resposta (nas de ln(y), soma 2 × Σ ln y); nunca comparar o R² de ln(y) com o de y.
   Não vai para o Projeto R: vai a curva escolhida.
 
 - **Friedman e medidas repetidas em ClaRa** (26/12/2026, ClaRa 0.31.0, Trilha
   0.3.38): `comparar_medianas(individuo = )` (análise `"friedman"`) e
-  `comparar_medias(individuo = , esfericidade = )` (análise `"medidas_repetidas"`),
+  `comparar_medidas_repetidas(individuo = , esfericidade = )` (função própria desde a ClaRa 0.45.0; análise `"medidas_repetidas"`),
   no formato longo e com três ou mais condições; com duas, a ClaRa manda usar
   `antes` e `depois`. Quem não tem todas as medidas sai inteiro
   (`resultado$incompletos`). Friedman: pares pelos postos médios (Dunn para medidas
@@ -383,8 +383,8 @@ exportado tem **um só QMD**, por decisão do professor:
   escolha fica em `normalidade_usada`. O molde é `templates/variancias_clara/`, com
   `exportacao_variancias_clara_chamada()`. Quem quer comparar médias não começa por aqui.
   Decisões em `TRILHA/docs/VARIANCIAS.md`.
-- **Contagens em ClaRa** (26/12/2026, ClaRa 0.35.0, Trilha 0.3.42): a mesma
-  `relacionar_variaveis()`, com `familia = "poisson" | "binomial_negativa"`, sempre escrita
+- **Contagens em ClaRa** (26/12/2026, ClaRa 0.35.0, Trilha 0.3.42): função
+  `modelar_contagem()` (função própria desde a ClaRa 0.45.0), com `familia = "poisson" | "binomial_negativa"`, sempre escrita
   (análise `"contagem"`, classe `clara_contagem`). `esforco = ` recebe o valor medido (o *offset*;
   `rotulo_esforco = "hora"` dá "por hora"), e `ajustar_por = ` desconta uma variável, sem
   interação. O efeito é a razão de taxas; o teste é a razão de verossimilhança, com Tukey a partir
@@ -401,7 +401,7 @@ exportado tem **um só QMD**, por decisão do professor:
   `"pca"`), só para os mapas; PCoA e NMDS entram por `metodo = `. As
   três escolhas vão sempre escritas. Não há teste. `resultado$retencao` compara a análise paralela
   com o autovalor maior que 1, e `resultado$caminhos`, a PCA com e sem padronizar. A figura
-  principal é o mapa, `grafico_dispersao(eixos = , setas = , colorir_por = )`; a variação
+  principal é o mapa, `grafico_semelhancas(eixos = , setas = , colorir_por = )`; a variação
   explicada sai de `grafico_proporcoes()`, e as cargas, de `exibir_resumo()`. O grupo só dá cor.
   Só entram linhas completas. A tela é `modules/mod_pca.R` (tipo e `analise_id` `pca`); no
   automático, a análise paralela escolhe, e a escolha fica em `componentes_usadas`. O molde é
@@ -414,7 +414,7 @@ exportado tem **um só QMD**, por decisão do professor:
   `resultado$sugestao` compara a silhueta com a de nuvens sem grupos, e o automático da tela pode não
   cortar (a escolha fica em `numero_grupos_usado`). `grupo_conhecido = ` só compara, pelo Rand
   ajustado, sem teste; nada de ANOVA nas variáveis que formaram os grupos. A figura é
-  `grafico_dendrograma()`; `grafico_dispersao()` dá o
+  `grafico_dendrograma()`; `grafico_semelhancas()` dá o
   mapa da PCA com as cores dos grupos. A tela é `modules/mod_agrupamentos.R` (tipo e `analise_id` `hca`), e o
   molde, `templates/agrupamentos_clara/`, com `exportacao_hca_clara_chamada()`. Decisões em
   `TRILHA/docs/AGRUPAMENTOS.md`.
@@ -425,14 +425,14 @@ exportado tem **um só QMD**, por decisão do professor:
   mostra o que um começo só daria. O número de grupos segue a regra do hierárquico; com 1, ninguém é
   dividido. O cotovelo só ajuda a ler. Os grupos são numerados pela primeira componente.
   `resultado$caminhos` compara com o Ward e com a outra escala. A figura principal é o mapa,
-  `grafico_dispersao()`, com o número de cada grupo no centro. A tela é a mesma
+  `grafico_semelhancas()`, com o número de cada grupo no centro. A tela é a mesma
   `modules/mod_agrupamentos.R`, com `metodo = "kmeans"` (tipo e `analise_id` `kmeans`), e o molde,
   `templates/kmeans_clara/`, com a mesma `exportacao_hca_clara_chamada()`.
 - **PCoA e NMDS em ClaRa** (27/12/2026, ClaRa 0.39.0, Trilha 0.3.46): a mesma `explorar_semelhancas()`,
   com `metodo = "pcoa"` (métrico) ou `"nmds"` (não métrico). `distancia`, `dimensoes`
   (2 ou 3) e, conforme a distância, `padronizar` (euclidiana, Manhattan) ou `transformar = "raiz" |
   "nenhuma"` (Bray-Curtis) vão escritos; a Jaccard usa só a presença. Bray-Curtis e Jaccard valem também
-  no hierárquico, sem a Ward. A figura é `grafico_dispersao(contorno = )`; o contorno é a volta dos
+  no hierárquico, sem a Ward. A figura é `grafico_semelhancas(contorno = )`; o contorno é a volta dos
   pontos, e não uma elipse. `resultado$caminhos` compara os dois mapas. Stress perto de zero é aviso, e
   não elogio. A tela é `modules/mod_escalonamentos.R` (tipo e `analise_id` `escalonamento`), e o molde,
   `templates/escalonamentos_clara/`. A lista de variáveis e a distância são o bloco comum
@@ -509,6 +509,12 @@ exportado tem **um só QMD**, por decisão do professor:
   escreve `[[Menu > Tela]]`. `test_nomes_e_menus.R` falha se o nome CatalyseR voltar a uma tela ou se a Ajuda citar uma tela
   que não existe. `trilha_executar()` e o motor antigo saíram do pacote: estão em `tests/apoio_contas_r_comum.R`, só para
   conferir a ClaRa. As propostas de nome e de lugar no menu esperam o professor, em `TRILHA/docs/PLANO_V1.md`.
+- **Balanço geral** (28/12/2026, ClaRa 0.45.0, Trilha 0.3.59), decidido com o professor: quatro funções próprias novas
+  (`comparar_medias_ajustadas()`, `comparar_medidas_repetidas()`, `modelar_contagem()` e `grafico_semelhancas()`, que é a figura
+  de todos os mapas, da PCA à PERMANOVA). O nome de um grupo pode ter hífen. A tendência pede três anos completos. O menu tem
+  nomes novos, só com a primeira letra maiúscula. A planilha corrigida, com as mesmas colunas, pode manter o preparo
+  (`corrigir_conjunto()`, em `app.R`); outro conjunto continua a passar por `trocar_conjunto()`. Título ao registrar sai do rótulo
+  (`exportacao_clara_rotulo()` e `exportacao_clara_rotulo_de()`). Decisões em `TRILHA/docs/PLANO_V1.md`.
 - **O EAPADados não é mais dependência da Trilha** (0.3.51): os conjuntos de exemplo e os dos testes vêm da ClaRa
   (e do FSAdata e do MASS). O pacote continua no GitHub, para o livro e para os projetos antigos.
 
